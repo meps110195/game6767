@@ -1,0 +1,3467 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>經典知名遊戲資料夾 - 160款知名遊戲合集</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe, #fce7f3);
+      color: #f8fafc;
+      min-height: 100vh;
+      transition: background 0.35s ease;
+    }
+    .game-canvas {
+      display: block;
+      max-width: 100%;
+      border-radius: 0.75rem;
+      touch-action: none;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 px-3 sm:px-6 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-2xl shadow-lg">
+          📁
+        </div>
+        <div>
+          <h1 id="appMainTitle" class="text-base sm:text-xl font-extrabold tracking-tight text-white">經典知名遊戲資料夾</h1>
+          <p id="appSubTitle" class="text-[11px] sm:text-xs text-slate-400">167款知名遊戲合集 • 節日限定主題音樂 • 永久排行</p>
+        </div>
+      </div>
+
+      <!-- Today Date, Weekday & Holiday Status Pill -->
+      <div id="dateHolidayBanner" class="px-3.5 py-1.5 rounded-xl bg-slate-900/95 border border-indigo-500/40 flex items-center gap-2 text-xs sm:text-sm font-bold shadow">
+        <span id="todayDateText" class="text-slate-200">載入日期中...</span>
+        <span class="text-slate-600">|</span>
+        <span id="todayHolidayBadge" class="text-amber-300">節日：無</span>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Wallet Balance -->
+        <div class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-emerald-500/40 flex items-center gap-1.5 shadow">
+          <span class="text-sm">💰</span>
+          <span id="lblWallet" class="text-xs text-slate-400 hidden sm:inline">錢包:</span>
+          <span class="text-xs sm:text-sm font-extrabold font-mono text-emerald-400">$<span id="walletBalanceDisplay">0</span></span>
+        </div>
+
+        <!-- Admin Console Button -->
+        <button id="btnAdminHeader" onclick="openAdminModal()" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white border border-amber-300/50 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-1.5">
+          <span>🛡️</span><span>管理員</span>
+        </button>
+
+        <!-- Donation & Leaderboard -->
+        <button onclick="openDonationModal()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-1.5">
+          <span>💖</span><span id="lblDonationBtn">捐款中心 & 排行</span>
+        </button>
+
+        <!-- Random Play -->
+        <button onclick="launchRandomGame()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+          <span>🎲</span><span id="lblRandomBtn" class="hidden sm:inline">隨機遊玩</span>
+        </button>
+
+        <!-- BGM Toggle -->
+        <button id="btnToggleBgm" onclick="toggleBGM()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 font-semibold text-xs sm:text-sm transition">
+          🔇 節奏音: 關
+        </button>
+
+        <!-- Settings -->
+        <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs sm:text-sm transition flex items-center gap-1">
+          <span>⚙️</span><span id="lblSettingsBtn">設定</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main File Explorer Workspace -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 flex flex-col lg:flex-row gap-5">
+    <!-- Left Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 flex flex-col gap-3">
+      <div class="bg-slate-900/85 backdrop-blur border border-slate-800 rounded-2xl p-3 shadow-lg">
+        <div id="lblSidebarTitle" class="text-xs font-bold uppercase tracking-wider text-slate-400 px-2 mb-2">遊戲資料夾分類</div>
+        <div id="categorySidebar" class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0"></div>
+      </div>
+
+      <div class="bg-slate-900/85 backdrop-blur border border-slate-800 rounded-2xl p-4 hidden lg:block shadow-lg">
+        <div id="lblFolderInfoTitle" class="text-xs font-bold text-indigo-400 mb-1">📂 資料夾說明</div>
+        <p id="lblFolderInfoDesc" class="text-xs text-slate-300 leading-relaxed">
+          點擊任意遊戲圖示即可立即遊玩，遊玩得分將等額累積至錢包，前往「捐款中心」可解鎖 VIP 神作並登上永久排行榜！
+        </p>
+        <div id="recentPlayedLabel" class="mt-3 pt-3 border-t border-slate-800 text-[11px] text-slate-400 truncate">
+          尚未開啟遊戲
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Folder Content Area -->
+    <section class="flex-1 flex flex-col gap-4 min-w-0">
+      <!-- Explorer Path & Search Bar -->
+      <div class="bg-slate-900/85 backdrop-blur border border-slate-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-300">
+          <span class="text-indigo-400">C:\Games\</span>
+          <span id="breadcrumbCurrent" class="text-white font-bold">全部知名遊戲</span>
+          <span id="itemCountLabel" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs font-mono">160 .html</span>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <input id="searchInput" oninput="renderFolder()" type="text" placeholder="搜尋遊戲名稱或檔名..." class="flex-1 sm:w-60 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500" />
+          <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+            <button id="btnGrid" onclick="setViewMode('grid')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-600 text-white transition">圖示</button>
+            <button id="btnList" onclick="setViewMode('list')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition">清單</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Files Grid / List -->
+      <div id="filesContainer"></div>
+    </section>
+  </main>
+
+  <!-- Game Play Modal -->
+  <div id="gameModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-3xl max-h-[95vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modalGameIcon" class="text-2xl">🎮</span>
+          <div class="min-w-0">
+            <h2 id="modalGameTitle" class="text-sm sm:text-base font-extrabold text-white truncate">遊戲名稱</h2>
+            <p id="modalGameFile" class="text-[11px] font-mono text-slate-400 truncate">001_game.html</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnRestartGame" onclick="restartCurrentGame()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">🔄 重玩</button>
+          <button id="btnDownloadGame" onclick="downloadCurrentGameHTML()" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition">📥 下載 .html</button>
+          <button id="btnCloseGame" onclick="closeGameModal()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white transition">✕ 關閉</button>
+        </div>
+      </div>
+
+      <!-- HUD Bar -->
+      <div class="px-4 py-2 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-4">
+          <span class="text-slate-400"><span id="lblHudScore">目前得分</span>: <strong id="hudScore" class="text-emerald-400 font-mono text-sm">0</strong></span>
+          <span class="text-slate-400"><span id="lblHudBest">最高紀錄</span>: <strong id="hudBest" class="text-amber-400 font-mono text-sm">0</strong></span>
+        </div>
+        <span id="hudStatus" class="font-semibold text-indigo-300">遊戲進行中</span>
+      </div>
+
+      <!-- Stage -->
+      <div class="flex-1 overflow-y-auto p-4 flex flex-col items-center justify-center bg-slate-950/60">
+        <div id="gameStage" class="w-full flex items-center justify-center"></div>
+        <p id="modalGameDesc" class="mt-3 text-xs text-slate-400 text-center max-w-lg"></p>
+      </div>
+
+      <!-- Touch D-Pad for Mobile -->
+      <div class="px-4 py-2.5 bg-slate-950 border-t border-slate-800 flex items-center justify-between sm:hidden">
+        <div class="grid grid-cols-3 gap-1 w-28">
+          <div></div>
+          <button onclick="triggerVirtualKey('ArrowUp')" class="p-2 rounded-lg bg-slate-800 active:bg-indigo-600 text-center font-bold">▲</button>
+          <div></div>
+          <button onclick="triggerVirtualKey('ArrowLeft')" class="p-2 rounded-lg bg-slate-800 active:bg-indigo-600 text-center font-bold">◀</button>
+          <button onclick="triggerVirtualKey('ArrowDown')" class="p-2 rounded-lg bg-slate-800 active:bg-indigo-600 text-center font-bold">▼</button>
+          <button onclick="triggerVirtualKey('ArrowRight')" class="p-2 rounded-lg bg-slate-800 active:bg-indigo-600 text-center font-bold">▶</button>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="triggerVirtualKey('KeyZ')" class="w-12 h-12 rounded-full bg-amber-600 active:bg-amber-500 font-extrabold text-sm shadow">B</button>
+          <button onclick="triggerVirtualKey('Space')" class="w-12 h-12 rounded-full bg-indigo-600 active:bg-indigo-500 font-extrabold text-sm shadow">A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Console Modal (Password Protected: 0408) -->
+  <div id="adminModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-slate-900 border border-amber-500/50 rounded-2xl w-full max-w-lg max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-gradient-to-r from-amber-900/70 to-slate-950 border-b border-amber-500/30 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🛡️</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-amber-300">管理員專屬控制台</h2>
+        </div>
+        <button onclick="closeAdminModal()" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white">✕ 關閉</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex flex-col gap-4">
+        <!-- Password Gate -->
+        <div id="adminModalGate" class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5 flex flex-col items-center text-center gap-3">
+          <div class="text-4xl">🔐</div>
+          <div class="text-sm font-extrabold text-white">請輸入管理員密碼以解鎖專屬權限</div>
+          <div class="text-xs text-amber-300 font-semibold">提示：密碼是管理員的生日</div>
+          <input id="adminModalPwdInput" type="password" maxlength="8" placeholder="請輸入管理員密碼..." onkeydown="if(event.key==='Enter') verifyAdminModalPwd()" class="w-full max-w-xs px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-center text-sm text-white tracking-widest focus:outline-none focus:border-amber-400" />
+          <button onclick="verifyAdminModalPwd()" class="w-full max-w-xs py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-extrabold text-sm shadow-lg transition">
+            🔓 驗證並進入管理員面板
+          </button>
+        </div>
+
+        <!-- Unlocked Admin Controls -->
+        <div id="adminModalControls" class="hidden flex-col gap-3.5">
+          <div class="px-3 py-2 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-xs text-emerald-300 font-bold flex items-center justify-between">
+            <span>✅ 管理員權限已啟動</span>
+            <button onclick="lockAdminSession()" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300">🔒 重新上鎖</button>
+          </div>
+
+          <!-- 1. Cheat Mode -->
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-extrabold text-amber-300">⚡ 管理員無限金幣外掛</div>
+              <div class="text-xs text-slate-400">開啟後按下鍵盤 Ctrl 鍵即可狂賺金幣</div>
+            </div>
+            <button id="btnAdminCheatToggle" onclick="toggleCheatMode()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-extrabold text-xs transition shrink-0">
+              外掛模式: 關
+            </button>
+          </div>
+
+          <!-- 2. Store Discount -->
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-extrabold text-pink-300">🏷️ 商店全館 5 折特價</div>
+              <div class="text-xs text-slate-400">開啟後捐款中心所有 VIP 神作解鎖門檻直接打 5 折</div>
+            </div>
+            <button id="btnAdminDiscountToggle" onclick="toggleAdminDiscount()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-pink-300 border border-pink-500/40 font-extrabold text-xs transition shrink-0">
+              商店折扣: 關
+            </button>
+          </div>
+
+          <!-- 3. Double Score Boost -->
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-extrabold text-cyan-300">🔥 分數兩倍送 (2X 分數加倍)</div>
+              <div class="text-xs text-slate-400">開啟後遊玩任何遊戲獲得的分數與金幣皆雙倍計算</div>
+            </div>
+            <button id="btnAdminDoubleScoreToggle" onclick="toggleAdminDoubleScore()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-extrabold text-xs transition shrink-0">
+              分數兩倍送: 關
+            </button>
+          </div>
+
+          <!-- 4. Holiday Switcher -->
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col gap-2">
+            <div class="text-sm font-extrabold text-indigo-300">🎉 節日限定主題與音樂切換</div>
+            <select id="adminHolidaySelect" onchange="setHolidayOverride(this.value)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-amber-500/50 text-xs font-bold text-white focus:outline-none">
+              <option value="auto">📅 自動偵測今日日期</option>
+              <option value="none">🗓️ 平常日 (無節日)</option>
+              <option value="newyear">🧨 新年 (New Year)</option>
+              <option value="valentine">💘 情人節 (Valentine's Day)</option>
+              <option value="easter">🐰 復活節 (Easter)</option>
+              <option value="national">🎆 國慶日 (National Day)</option>
+              <option value="halloween">🎃 萬聖節 (Halloween)</option>
+              <option value="christmas">🎄 聖誕節 (Christmas)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Donation & Permanent Leaderboard Modal -->
+  <div id="donationModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-slate-900 border border-pink-500/40 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-gradient-to-r from-pink-950/80 to-slate-950 border-b border-pink-500/30 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">💖</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">慈善捐款中心 & 永久榮譽排行榜</h2>
+        </div>
+        <button onclick="closeDonationModal()" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white">✕ 關閉</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Left: Donate & VIP Unlocks -->
+        <div class="flex flex-col gap-4">
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="text-slate-400">可用錢包餘額：<strong class="text-emerald-400 font-mono">$<span id="modalWalletAmt">0</span></strong></span>
+              <span class="text-slate-400">累計捐款：<strong class="text-pink-400 font-mono">$<span id="modalMyDonatedAmt">0</span></strong></span>
+            </div>
+
+            <input id="donorNameInput" type="text" placeholder="輸入您的榮譽榜留名..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-pink-500" />
+            <input id="donationAmountInput" type="text" placeholder="輸入捐款金額（支援數字或「五百、一萬、一億」）" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-pink-500" />
+
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setQuickDonation(100)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200">$100</button>
+              <button onclick="setQuickDonation(500)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200">$500</button>
+              <button onclick="setQuickDonation(1000)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200">$1,000</button>
+              <button onclick="setQuickDonation(2500)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200">$2,500</button>
+              <button onclick="setQuickDonation('all')" class="px-2.5 py-1 rounded-lg bg-pink-900/60 hover:bg-pink-800/80 border border-pink-500/40 text-xs font-bold text-pink-200">全部梭哈</button>
+            </div>
+
+            <button onclick="submitDonation()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-extrabold text-sm shadow-lg transition">
+              💖 確認捐款並永久登錄排行榜
+            </button>
+          </div>
+
+          <!-- VIP Unlock Milestones -->
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col gap-2.5">
+            <div class="text-xs font-extrabold text-amber-300">👑 累計捐款 VIP 神作解鎖進度</div>
+            <div id="unlockMilestonesList" class="flex flex-col gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Right: Permanent Honor Leaderboard & Backup -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div class="text-sm font-extrabold text-amber-300">🏆 永久慈善榮譽排行榜</div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="exportBackupJSON()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-cyan-300">💾 匯出備份</button>
+              <label class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-emerald-300 cursor-pointer">
+                📂 匯入還原
+                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <div id="leaderboardContainer" class="flex-1 overflow-y-auto max-h-96 flex flex-col gap-2 pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">⚙️</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">系統與外觀設定</h2>
+        </div>
+        <button onclick="closeSettingsModal()" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white">✕ 關閉</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex flex-col gap-4">
+        <!-- Language & Audio -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 flex flex-col gap-2">
+            <label class="text-xs font-bold text-slate-300">🌐 介面語言</label>
+            <select id="languageSelect" onchange="changeLanguage(this.value)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white focus:outline-none">
+              <option value="zh-TW">繁體中文 (台灣)</option>
+              <option value="zh-CN">简体中文</option>
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+            </select>
+          </div>
+
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-slate-300">🔊 遊戲主音量</label>
+              <span id="masterVolumeLabel" class="text-xs font-mono font-bold text-cyan-300">140%</span>
+            </div>
+            <input id="masterVolumeSlider" type="range" min="0" max="200" value="140" oninput="setMasterVolume(this.value)" class="w-full accent-indigo-500" />
+            <div class="flex items-center justify-between pt-1">
+              <span id="bgmStyleLabel" class="text-[11px] text-slate-400">電子動感節拍</span>
+              <button onclick="cycleBgmStyle()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-cyan-300">🎵 切換曲風</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 220 Background Themes -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-extrabold text-indigo-300">🎨 背景主題色盤（100 種明亮漸層）</div>
+            <button onclick="toggleMoreColorsPanel()" class="px-2.5 py-1 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-500/40 text-[11px] font-bold text-indigo-200">
+              展開更多 120 種鮮豔/深色主題 ▼
+            </button>
+          </div>
+          <div id="bgColorGrid" class="grid grid-cols-10 sm:grid-cols-12 gap-1.5 max-h-36 overflow-y-auto pr-1"></div>
+
+          <div id="moreColorsPanel" class="hidden flex-col gap-3 pt-2 border-t border-slate-800">
+            <div>
+              <div class="text-[11px] font-bold text-pink-300 mb-1.5">✨ 60 種鮮豔霓虹漸層</div>
+              <div id="vibrantColorGrid" class="grid grid-cols-10 sm:grid-cols-12 gap-1.5"></div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-slate-300 mb-1.5">🌙 60 種深邃夜色漸層</div>
+              <div id="darkColorGrid" class="grid grid-cols-10 sm:grid-cols-12 gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+  const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+  let db = null;
+  let auth = null;
+  let currentUser = null;
+
+  if (firebaseConfig) {
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      auth = getAuth(app);
+
+      const initAuth = async () => {
+        try {
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+        } catch (err) {
+          console.error('Auth error:', err);
+        }
+      };
+
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        if (!user || !db) return;
+
+        // 1. Load & Sync Private User Progress (Wallet, Donations, HighScores, Settings)
+        const userDocRef = doc(db, 'artifacts', appId, 'users', user.uid, 'gameState', 'profile');
+        try {
+          const snap = await getDoc(userDocRef);
+          if (snap.exists() && typeof window.applyCloudUserState === 'function') {
+            window.applyCloudUserState(snap.data());
+          } else if (typeof window.pushCloudUserState === 'function') {
+            window.pushCloudUserState();
+          }
+        } catch (e) {}
+
+        // 2. Listen to Public Permanent Leaderboard in Real-Time
+        const publicColRef = collection(db, 'artifacts', appId, 'public', 'data', 'donors');
+        onSnapshot(publicColRef, (snapshot) => {
+          const cloudList = [];
+          snapshot.forEach((docSnap) => {
+            const d = docSnap.data();
+            if (d && d.name) {
+              cloudList.push({ name: String(d.name), amount: Number(d.amount) || 0 });
+            }
+          });
+          if (typeof window.applyCloudLeaderboard === 'function') {
+            window.applyCloudLeaderboard(cloudList);
+          }
+        }, (err) => {
+          console.error('Leaderboard snapshot error:', err);
+        });
+      });
+
+      initAuth();
+    } catch (e) {
+      console.error('Firebase init error:', e);
+    }
+  }
+
+  window.pushCloudUserState = async function () {
+    if (!db || !currentUser) return;
+    try {
+      const userDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'gameState', 'profile');
+      const payload = window.getSerializableUserState ? window.getSerializableUserState() : null;
+      if (payload) {
+        await setDoc(userDocRef, payload, { merge: true });
+      }
+    } catch (e) {}
+  };
+
+  window.pushCloudDonorEntry = async function (donorName, totalAmount) {
+    if (!db || !currentUser || !donorName) return;
+    try {
+      const safeId = encodeURIComponent(donorName.trim().toLowerCase()).replace(/\./g, '%2E');
+      const donorDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'donors', safeId);
+      const snap = await getDoc(donorDocRef);
+      const prevAmt = snap.exists() ? (Number(snap.data().amount) || 0) : 0;
+      const finalAmt = Math.max(prevAmt, Number(totalAmount) || 0);
+      await setDoc(donorDocRef, {
+        name: donorName.trim(),
+        amount: finalAmt,
+        updatedAt: Date.now()
+      }, { merge: true });
+    } catch (e) {}
+  };
+</script>
+
+<script>
+  // Multi-Layer Permanent Storage Engine (LocalStorage + IndexedDB + Cookie + window.name + Cloud Sync)
+  const LEADERBOARD_LOCAL_KEY = 'gameos_permanent_donors_v3';
+  const IDB_NAME = 'GameOS_Permanent_Vault';
+  const IDB_STORE = 'vault_store';
+
+  function idbWrite(key, val) {
+    try {
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = (e) => {
+        const db = e.target.result;
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(val, key);
+      };
+    } catch (e) {}
+  }
+
+  function idbRead(key, cb) {
+    try {
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = (e) => {
+        const db = e.target.result;
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const getReq = tx.objectStore(IDB_STORE).get(key);
+        getReq.onsuccess = () => cb(getReq.result);
+        getReq.onerror = () => cb(null);
+      };
+      req.onerror = () => cb(null);
+    } catch (e) { cb(null); }
+  }
+
+  function setBackupCookie(name, value) {
+    try {
+      const encoded = encodeURIComponent(JSON.stringify(value));
+      if (encoded.length < 3800) {
+        document.cookie = `${name}=${encoded}; max-age=315360000; path=/; SameSite=Lax`;
+      }
+    } catch (e) {}
+  }
+
+  function getBackupCookie(name) {
+    try {
+      const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+      return m ? JSON.parse(decodeURIComponent(m[1])) : null;
+    } catch (e) { return null; }
+  }
+
+  function mergeLeaderboardLists(listA, listB) {
+    const map = new Map();
+    [...(listA || []), ...(listB || [])].forEach(item => {
+      if (!item || !item.name) return;
+      const k = item.name.trim().toLowerCase();
+      const amt = Number(item.amount) || 0;
+      if (!map.has(k) || amt > map.get(k).amount) {
+        map.set(k, { name: item.name.trim(), amount: amt });
+      }
+    });
+    return Array.from(map.values()).sort((a, b) => b.amount - a.amount);
+  }
+
+  function loadLocalBoardRaw() {
+    let fromLS = [];
+    let fromWN = [];
+    let fromCK = [];
+    try {
+      const raw = localStorage.getItem(LEADERBOARD_LOCAL_KEY) || localStorage.getItem('gameos_permanent_donors_v2');
+      if (raw) fromLS = JSON.parse(raw);
+    } catch (e) {}
+    try {
+      if (window.name && window.name.startsWith('GAMEOS_STATE:')) {
+        const parsed = JSON.parse(window.name.slice('GAMEOS_STATE:'.length));
+        if (parsed && Array.isArray(parsed.leaderboard)) fromWN = parsed.leaderboard;
+      }
+    } catch (e) {}
+    fromCK = getBackupCookie('gameos_lb_ck') || [];
+    return mergeLeaderboardLists(mergeLeaderboardLists(fromLS, fromWN), fromCK);
+  }
+
+  function saveLocalBoardRaw(list) {
+    const clean = mergeLeaderboardLists(list, []);
+    try {
+      localStorage.setItem(LEADERBOARD_LOCAL_KEY, JSON.stringify(clean));
+    } catch (e) {}
+    try {
+      let existing = {};
+      if (window.name && window.name.startsWith('GAMEOS_STATE:')) {
+        existing = JSON.parse(window.name.slice('GAMEOS_STATE:'.length)) || {};
+      }
+      existing.leaderboard = clean;
+      window.name = 'GAMEOS_STATE:' + JSON.stringify(existing);
+    } catch (e) {}
+    setBackupCookie('gameos_lb_ck', clean.slice(0, 30));
+    idbWrite('leaderboard', clean);
+  }
+
+  window.loadLocalLeaderboard = loadLocalBoardRaw;
+  window.saveLocalLeaderboard = saveLocalBoardRaw;
+</script>
+
+<script>
+// ============================================================================
+// 1. SETTINGS, 220 THEMES (100 BRIGHT + 60 VIBRANT + 60 DARK), 12 LANGUAGES & BGM
+// ============================================================================
+let currentCat = 'all';
+let viewMode = 'grid';
+let currentGame = null;
+let activeCleanup = null;
+let lastTrackedGameScore = 0;
+
+let walletBalance = 0;
+let myTotalDonated = 0;
+let savedDonorName = '';
+let highScores = {};
+let leaderboardList = [];
+let cheatModeEnabled = false;
+let adminDiscountEnabled = false;
+let adminDoubleScoreEnabled = false;
+
+let currentLang = 'zh-TW';
+let selectedBgIndex = 0;
+let moreColorsExpanded = false;
+let bgmEnabled = false;
+let bgmStyleIndex = 0;
+let soundEnabled = true;
+let masterVolumePercent = 140;
+let holidayOverride = 'auto';
+let activeHolidayKey = 'none';
+let isAdminUnlocked = false;
+
+const BGM_STYLES = [
+  { name: '電子動感節拍', notes: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 392.00] },
+  { name: '街機 8-Bit 衝刺', notes: [329.63, 329.63, 0, 329.63, 0, 261.63, 329.63, 392.00] },
+  { name: '輕快爵士律動', notes: [220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66] }
+];
+
+const HOLIDAY_CONFIGS = {
+  newyear: {
+    name: '新年 (New Year)',
+    bg: 'linear-gradient(135deg, #991b1b, #d97706, #fef08a)',
+    notes: [523.25, 523.25, 587.33, 523.25, 659.25, 587.33, 523.25, 392.00]
+  },
+  valentine: {
+    name: '情人節 (Valentine\'s Day)',
+    bg: 'linear-gradient(135deg, #f43f5e, #ec4899, #fbcfe8)',
+    notes: [392.00, 493.88, 587.33, 659.25, 587.33, 493.88, 440.00, 523.25]
+  },
+  easter: {
+    name: '復活節 (Easter)',
+    bg: 'linear-gradient(135deg, #a7f3d0, #fde68a, #ddd6fe)',
+    notes: [329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66]
+  },
+  national: {
+    name: '國慶日 (National Day)',
+    bg: 'linear-gradient(135deg, #1d4ed8, #dc2626, #f8fafc)',
+    notes: [392.00, 392.00, 523.25, 659.25, 523.25, 659.25, 783.99, 783.99]
+  },
+  halloween: {
+    name: '萬聖節 (Halloween)',
+    bg: 'linear-gradient(135deg, #3b0764, #ea580c, #1e1b4b)',
+    notes: [293.66, 311.13, 293.66, 220.00, 293.66, 311.13, 349.23, 293.66]
+  },
+  christmas: {
+    name: '聖誕節 (Christmas)',
+    bg: 'linear-gradient(135deg, #15803d, #dc2626, #fef9c3)',
+    notes: [329.63, 329.63, 329.63, 0, 329.63, 329.63, 329.63, 0, 329.63, 392.00, 261.63, 293.66, 329.63]
+  }
+};
+
+const BRIGHT_THEMES = [];
+const VIBRANT_THEMES = [];
+const DARK_THEMES = [];
+
+for (let i = 0; i < 100; i++) {
+  const h1 = (i * 19) % 360;
+  const h2 = (h1 + 45) % 360;
+  BRIGHT_THEMES.push(`linear-gradient(135deg, hsl(${h1}, 92%, 86%), hsl(${h2}, 90%, 82%))`);
+}
+for (let i = 0; i < 60; i++) {
+  const h1 = (i * 23) % 360;
+  const h2 = (h1 + 65) % 360;
+  VIBRANT_THEMES.push(`linear-gradient(135deg, hsl(${h1}, 95%, 55%), hsl(${h2}, 92%, 48%))`);
+}
+for (let i = 0; i < 60; i++) {
+  const h1 = (i * 29) % 360;
+  const h2 = (h1 + 50) % 360;
+  DARK_THEMES.push(`linear-gradient(135deg, hsl(${h1}, 45%, 14%), hsl(${h2}, 50%, 10%))`);
+}
+
+const I18N = {
+  'zh-TW': {
+    title: '經典知名遊戲資料夾',
+    subtitle: '167款知名遊戲合集 • 節日限定主題音樂 • 永久排行',
+    wallet: '錢包:',
+    cheatOff: '⚡ 外掛模式: 關',
+    cheatOn: '⚡ 外掛模式: 開',
+    donationBtn: '捐款中心 & 排行',
+    randomBtn: '隨機遊玩',
+    bgmOff: '🔇 節奏音: 關',
+    bgmOn: '🔊 節奏音: 開',
+    settingsBtn: '設定',
+    sidebarTitle: '遊戲資料夾分類',
+    searchPlaceholder: '搜尋遊戲名稱或檔名...',
+    gridBtn: '圖示',
+    listBtn: '清單',
+    restartBtn: '🔄 重玩',
+    downloadBtn: '📥 下載 .html',
+    closeBtn: '✕ 關閉',
+    scoreLbl: '目前得分',
+    bestLbl: '最高紀錄',
+    statusPlaying: '遊戲進行中',
+    noHoliday: '節日：無',
+    holidayPrefix: '節日：'
+  },
+  'zh-CN': {
+    title: '经典知名游戏文件夹',
+    subtitle: '167款知名游戏合集 • 节日限定主题音乐 • 永久排行',
+    wallet: '钱包:',
+    cheatOff: '⚡ 外挂模式: 关',
+    cheatOn: '⚡ 外挂模式: 开',
+    donationBtn: '捐款中心 & 排行',
+    randomBtn: '随机游玩',
+    bgmOff: '🔇 节奏音: 关',
+    bgmOn: '🔊 节奏音: 开',
+    settingsBtn: '设置',
+    sidebarTitle: '游戏文件夹分类',
+    searchPlaceholder: '搜索游戏名称或文件名...',
+    gridBtn: '图标',
+    listBtn: '清单',
+    restartBtn: '🔄 重玩',
+    downloadBtn: '📥 下载 .html',
+    closeBtn: '✕ 关闭',
+    scoreLbl: '当前得分',
+    bestLbl: '最高纪录',
+    statusPlaying: '游戏进行中',
+    noHoliday: '节日：无',
+    holidayPrefix: '节日：'
+  },
+  'en': {
+    title: 'Classic Games Folder',
+    subtitle: '167 Famous Games • Holiday Themes & Music • Permanent Leaderboard',
+    wallet: 'Wallet:',
+    cheatOff: '⚡ Cheat Mode: OFF',
+    cheatOn: '⚡ Cheat Mode: ON',
+    donationBtn: 'Donate & Rank',
+    randomBtn: 'Random Play',
+    bgmOff: '🔇 Rhythm BGM: OFF',
+    bgmOn: '🔊 Rhythm BGM: ON',
+    settingsBtn: 'Settings',
+    sidebarTitle: 'Game Categories',
+    searchPlaceholder: 'Search game or filename...',
+    gridBtn: 'Grid',
+    listBtn: 'List',
+    restartBtn: '🔄 Restart',
+    downloadBtn: '📥 Export .html',
+    closeBtn: '✕ Close',
+    scoreLbl: 'Score',
+    bestLbl: 'Best',
+    statusPlaying: 'Playing',
+    noHoliday: 'Holiday: None',
+    holidayPrefix: 'Holiday: '
+  },
+  'ja': {
+    title: '名作クラシックゲームフォルダ',
+    subtitle: '167種類の名作ゲーム収録 • 祝日限定テーマ音楽 • 永久ランキング',
+    wallet: '所持金:',
+    cheatOff: '⚡ チートモード: OFF',
+    cheatOn: '⚡ チートモード: ON',
+    donationBtn: '寄付 & ランキング',
+    randomBtn: 'ランダムプレイ',
+    bgmOff: '🔇 リズムBGM: OFF',
+    bgmOn: '🔊 リズムBGM: ON',
+    settingsBtn: '設定',
+    sidebarTitle: 'ゲームカテゴリ',
+    searchPlaceholder: 'ゲーム名・ファイル名を検索...',
+    gridBtn: 'アイコン',
+    listBtn: 'リスト',
+    restartBtn: '🔄 リスタート',
+    downloadBtn: '📥 .html保存',
+    closeBtn: '✕ 閉じる',
+    scoreLbl: 'スコア',
+    bestLbl: 'ハイスコア',
+    statusPlaying: 'プレイ中',
+    noHoliday: '祝日：なし',
+    holidayPrefix: '祝日：'
+  },
+  'ko': {
+    title: '명작 클래식 게임 폴더',
+    subtitle: '167종 인기 게임 모음 • 기념일 한정 테마 음악 • 영구 랭킹',
+    wallet: '지갑:',
+    cheatOff: '⚡ 치트 모드: OFF',
+    cheatOn: '⚡ 치트 모드: ON',
+    donationBtn: '기부 & 랭킹',
+    randomBtn: '랜덤 플레이',
+    bgmOff: '🔇 리듬 BGM: OFF',
+    bgmOn: '🔊 리듬 BGM: ON',
+    settingsBtn: '설정',
+    sidebarTitle: '게임 폴더 분류',
+    searchPlaceholder: '게임 이름 또는 파일명 검색...',
+    gridBtn: '아이콘',
+    listBtn: '목록',
+    restartBtn: '🔄 다시하기',
+    downloadBtn: '📥 .html 저장',
+    closeBtn: '✕ 닫기',
+    scoreLbl: '현재 점수',
+    bestLbl: '최고 기록',
+    statusPlaying: '게임 진행 중',
+    noHoliday: '기념일: 없음',
+    holidayPrefix: '기념일: '
+  }
+};
+
+function t(key) {
+  const dict = I18N[currentLang] || I18N['zh-TW'];
+  return dict[key] || I18N['zh-TW'][key] || key;
+}
+
+function showToast(msg, type = 'info') {
+  const box = document.getElementById('toastBox');
+  if (!box) return;
+  const el = document.createElement('div');
+  const borderCol = type === 'success' ? 'border-emerald-400 text-emerald-200' : type === 'warn' ? 'border-amber-400 text-amber-200' : 'border-indigo-400 text-white';
+  el.className = `px-4 py-2.5 rounded-xl bg-slate-900/95 border ${borderCol} shadow-2xl text-xs sm:text-sm font-bold transition-all duration-300`;
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    setTimeout(() => el.remove(), 300);
+  }, 2600);
+}
+
+function formatNumber(n) {
+  return Math.floor(Number(n) || 0).toLocaleString('en-US');
+}
+
+function updateWalletUI() {
+  const el = document.getElementById('walletBalanceDisplay');
+  if (el) el.textContent = formatNumber(walletBalance);
+  const mWal = document.getElementById('modalWalletAmt');
+  if (mWal) mWal.textContent = formatNumber(walletBalance);
+  const mDon = document.getElementById('modalMyDonatedAmt');
+  if (mDon) mDon.textContent = formatNumber(myTotalDonated);
+}
+
+function toggleCheatMode() {
+  if (!isAdminUnlocked) {
+    showToast('🔒 請先通過管理員密碼驗證！', 'warn');
+    openAdminModal();
+    return;
+  }
+  cheatModeEnabled = !cheatModeEnabled;
+  updateAdminControlsUI();
+  SFX.click();
+  showToast(cheatModeEnabled ? '⚡ 管理員外掛模式已開啟！' : '⚡ 管理員外掛模式已關閉', cheatModeEnabled ? 'warn' : 'info');
+}
+
+function toggleAdminDiscount() {
+  if (!isAdminUnlocked) return;
+  adminDiscountEnabled = !adminDiscountEnabled;
+  updateAdminControlsUI();
+  renderUnlockMilestones();
+  renderFolder();
+  saveLocalAllState();
+  SFX.click();
+  showToast(adminDiscountEnabled ? '🏷️ 商店全館 5 折特價已開啟！' : '🏷️ 商店特價已恢復原價', adminDiscountEnabled ? 'success' : 'info');
+}
+
+function toggleAdminDoubleScore() {
+  if (!isAdminUnlocked) return;
+  adminDoubleScoreEnabled = !adminDoubleScoreEnabled;
+  updateAdminControlsUI();
+  saveLocalAllState();
+  SFX.click();
+  showToast(adminDoubleScoreEnabled ? '🔥 分數兩倍送已啟動！所有得分 x2！' : '🔥 分數兩倍送已關閉', adminDoubleScoreEnabled ? 'success' : 'info');
+}
+
+function updateAdminControlsUI() {
+  const cBtn = document.getElementById('btnAdminCheatToggle');
+  if (cBtn) {
+    cBtn.textContent = cheatModeEnabled ? '外掛模式: 開' : '外掛模式: 關';
+    cBtn.className = cheatModeEnabled
+      ? 'px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs shadow transition shrink-0'
+      : 'px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-extrabold text-xs transition shrink-0';
+  }
+  const dBtn = document.getElementById('btnAdminDiscountToggle');
+  if (dBtn) {
+    dBtn.textContent = adminDiscountEnabled ? '商店折扣: 開 (5折)' : '商店折扣: 關';
+    dBtn.className = adminDiscountEnabled
+      ? 'px-3.5 py-2 rounded-xl bg-pink-500 text-white font-extrabold text-xs shadow transition shrink-0'
+      : 'px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-pink-300 border border-pink-500/40 font-extrabold text-xs transition shrink-0';
+  }
+  const sBtn = document.getElementById('btnAdminDoubleScoreToggle');
+  if (sBtn) {
+    sBtn.textContent = adminDoubleScoreEnabled ? '分數兩倍送: 開 (2X)' : '分數兩倍送: 關';
+    sBtn.className = adminDoubleScoreEnabled
+      ? 'px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs shadow transition shrink-0'
+      : 'px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-extrabold text-xs transition shrink-0';
+  }
+  const hAdminSel = document.getElementById('adminHolidaySelect');
+  if (hAdminSel) hAdminSel.value = holidayOverride;
+}
+
+function openAdminModal() {
+  const m = document.getElementById('adminModal');
+  if (!m) return;
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+  syncAdminModalState();
+  SFX.click();
+}
+
+function closeAdminModal() {
+  const m = document.getElementById('adminModal');
+  if (!m) return;
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+  SFX.click();
+}
+
+function syncAdminModalState() {
+  const gate = document.getElementById('adminModalGate');
+  const ctrls = document.getElementById('adminModalControls');
+  if (isAdminUnlocked) {
+    if (gate) gate.classList.add('hidden');
+    if (ctrls) {
+      ctrls.classList.remove('hidden');
+      ctrls.classList.add('flex');
+    }
+    updateAdminControlsUI();
+  } else {
+    if (gate) gate.classList.remove('hidden');
+    if (ctrls) {
+      ctrls.classList.add('hidden');
+      ctrls.classList.remove('flex');
+    }
+    const inp = document.getElementById('adminModalPwdInput');
+    if (inp) {
+      inp.value = '';
+      setTimeout(() => inp.focus(), 50);
+    }
+  }
+}
+
+function verifyAdminModalPwd() {
+  const inp = document.getElementById('adminModalPwdInput');
+  const val = (inp?.value || '').trim();
+  if (val === '0408') {
+    isAdminUnlocked = true;
+    const sel = document.getElementById('holidayOverrideSelect');
+    const btn = document.getElementById('btnUnlockAdminHoliday');
+    const hint = document.getElementById('adminHolidayHint');
+    if (btn) btn.classList.add('hidden');
+    if (sel) {
+      sel.classList.remove('hidden');
+      sel.value = holidayOverride;
+    }
+    if (hint) hint.textContent = '✅ 管理員驗證通過（生日密碼 0408），已開放自由切換節日！';
+    syncAdminModalState();
+    updateDateAndHolidayState(true);
+    SFX.win();
+    showToast('✅ 管理員驗證成功！已開啟所有管理員特權', 'success');
+  } else {
+    SFX.lose();
+    showToast('❌ 密碼錯誤！提示：密碼是管理員的生日', 'warn');
+    if (inp) {
+      inp.value = '';
+      inp.focus();
+    }
+  }
+}
+
+function lockAdminSession() {
+  isAdminUnlocked = false;
+  cheatModeEnabled = false;
+  adminDiscountEnabled = false;
+  adminDoubleScoreEnabled = false;
+  holidayOverride = 'auto';
+  saveLocalAllState();
+  syncAdminModalState();
+  updateDateAndHolidayState(true);
+  renderUnlockMilestones();
+  renderFolder();
+  SFX.click();
+  showToast('🔒 已重新鎖定管理員權限', 'info');
+}
+
+const STATE_STORAGE_KEY = 'gameos_full_state_v3';
+
+function saveLocalAllState() {
+  const payload = {
+    walletBalance,
+    myTotalDonated,
+    savedDonorName,
+    highScores,
+    currentLang,
+    selectedBgIndex,
+    bgmEnabled,
+    bgmStyleIndex,
+    masterVolumePercent,
+    holidayOverride,
+    adminDiscountEnabled,
+    adminDoubleScoreEnabled
+  };
+  try {
+    localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(payload));
+  } catch (e) {}
+  try {
+    let wnObj = {};
+    if (window.name && window.name.startsWith('GAMEOS_STATE:')) {
+      wnObj = JSON.parse(window.name.slice('GAMEOS_STATE:'.length)) || {};
+    }
+    wnObj.appState = payload;
+    window.name = 'GAMEOS_STATE:' + JSON.stringify(wnObj);
+  } catch (e) {}
+  idbWrite('appState', payload);
+  if (typeof window.pushCloudUserState === 'function') {
+    window.pushCloudUserState();
+  }
+}
+
+function loadLocalAllState() {
+  let raw = null;
+  try {
+    const ls = localStorage.getItem(STATE_STORAGE_KEY);
+    if (ls) raw = JSON.parse(ls);
+  } catch (e) {}
+  if (!raw) {
+    try {
+      if (window.name && window.name.startsWith('GAMEOS_STATE:')) {
+        const wnObj = JSON.parse(window.name.slice('GAMEOS_STATE:'.length));
+        if (wnObj && wnObj.appState) raw = wnObj.appState;
+      }
+    } catch (e) {}
+  }
+  if (raw && typeof raw === 'object') {
+    if (typeof raw.walletBalance === 'number') walletBalance = raw.walletBalance;
+    if (typeof raw.myTotalDonated === 'number') myTotalDonated = raw.myTotalDonated;
+    if (typeof raw.savedDonorName === 'string') savedDonorName = raw.savedDonorName;
+    if (raw.highScores && typeof raw.highScores === 'object') highScores = raw.highScores;
+    if (typeof raw.currentLang === 'string') currentLang = raw.currentLang;
+    if (typeof raw.selectedBgIndex === 'number') selectedBgIndex = raw.selectedBgIndex;
+    if (typeof raw.bgmEnabled === 'boolean') bgmEnabled = raw.bgmEnabled;
+    if (typeof raw.bgmStyleIndex === 'number') bgmStyleIndex = raw.bgmStyleIndex;
+    if (typeof raw.masterVolumePercent === 'number') masterVolumePercent = raw.masterVolumePercent;
+    if (typeof raw.holidayOverride === 'string') holidayOverride = raw.holidayOverride;
+    if (typeof raw.adminDiscountEnabled === 'boolean') adminDiscountEnabled = raw.adminDiscountEnabled;
+    if (typeof raw.adminDoubleScoreEnabled === 'boolean') adminDoubleScoreEnabled = raw.adminDoubleScoreEnabled;
+  }
+  idbRead('appState', (idbState) => {
+    if (idbState && typeof idbState === 'object') {
+      if (typeof window.applyCloudUserState === 'function') {
+        window.applyCloudUserState(idbState);
+      }
+    }
+  });
+}
+
+let bgmTimer = null;
+let bgmStep = 0;
+
+const SFX = {
+  ctx: null,
+  masterGain: null,
+  ensure() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      this.ctx = new AudioCtx();
+      const comp = this.ctx.createDynamicsCompressor();
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.value = (masterVolumePercent / 100) * 1.4;
+      comp.connect(this.masterGain);
+      this.masterGain.connect(this.ctx.destination);
+      this.dest = comp;
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+  },
+  tone(freq, dur = 0.12, type = 'sine', vol = 0.25) {
+    if (!soundEnabled) return;
+    this.ensure();
+    if (!this.ctx || !this.dest) return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(vol, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(g);
+    g.connect(this.dest);
+    osc.start(now);
+    osc.stop(now + dur);
+  },
+  click() { this.tone(520, 0.06, 'triangle', 0.2); },
+  score() { this.tone(660, 0.08, 'sine', 0.28); setTimeout(() => this.tone(880, 0.12, 'sine', 0.28), 60); },
+  win() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => this.tone(f, 0.18, 'triangle', 0.32), i * 80)); },
+  lose() { [330, 277.18, 220].forEach((f, i) => setTimeout(() => this.tone(f, 0.2, 'sawtooth', 0.28), i * 110)); }
+};
+
+window.getSerializableUserState = function () {
+  return {
+    walletBalance,
+    myTotalDonated,
+    savedDonorName,
+    highScores,
+    currentLang,
+    selectedBgIndex,
+    bgmEnabled,
+    bgmStyleIndex,
+    masterVolumePercent,
+    holidayOverride,
+    updatedAt: Date.now()
+  };
+};
+
+window.applyCloudUserState = function (cloud) {
+  if (!cloud || typeof cloud !== 'object') return;
+  let changed = false;
+  if (typeof cloud.walletBalance === 'number' && cloud.walletBalance > walletBalance) {
+    walletBalance = cloud.walletBalance;
+    changed = true;
+  }
+  if (typeof cloud.myTotalDonated === 'number' && cloud.myTotalDonated > myTotalDonated) {
+    myTotalDonated = cloud.myTotalDonated;
+    changed = true;
+  }
+  if (typeof cloud.savedDonorName === 'string' && cloud.savedDonorName && !savedDonorName) {
+    savedDonorName = cloud.savedDonorName;
+    changed = true;
+  }
+  if (cloud.highScores && typeof cloud.highScores === 'object') {
+    for (const [k, v] of Object.entries(cloud.highScores)) {
+      if (typeof v === 'number' && v > (highScores[k] || 0)) {
+        highScores[k] = v;
+        changed = true;
+      }
+    }
+  }
+  if (changed) {
+    updateWalletUI();
+    renderUnlockMilestones();
+    renderFolder();
+    saveLocalAllState();
+  }
+};
+
+window.applyCloudLeaderboard = function (cloudList) {
+  if (!Array.isArray(cloudList)) return;
+  const merged = mergeLeaderboardLists(leaderboardList, cloudList);
+  leaderboardList = merged;
+  saveLocalBoardRaw(leaderboardList);
+  renderLeaderboard();
+  // Also push any local-only donors up to the cloud so nothing is lost
+  cloudList.forEach(() => {});
+  const cloudMap = new Map(cloudList.map(i => [i.name.trim().toLowerCase(), i.amount]));
+  leaderboardList.forEach(item => {
+    const cAmt = cloudMap.get(item.name.trim().toLowerCase()) || 0;
+    if (item.amount > cAmt && typeof window.pushCloudDonorEntry === 'function') {
+      window.pushCloudDonorEntry(item.name, item.amount);
+    }
+  });
+};
+
+function setMasterVolume(val) {
+  masterVolumePercent = Math.max(0, Math.min(200, Number(val) || 0));
+  const slider = document.getElementById('masterVolumeSlider');
+  if (slider) slider.value = String(masterVolumePercent);
+  const lbl = document.getElementById('masterVolumeLabel');
+  if (lbl) lbl.textContent = `${masterVolumePercent}%`;
+  if (SFX.masterGain && SFX.ctx) {
+    SFX.masterGain.gain.setValueAtTime((masterVolumePercent / 100) * 1.4, SFX.ctx.currentTime);
+  }
+  saveLocalAllState();
+}
+
+document.addEventListener('keydown', (e) => {
+  if (cheatModeEnabled && (e.key === 'Control' || e.code === 'ControlLeft' || e.code === 'ControlRight')) {
+    const activeTag = document.activeElement ? document.activeElement.tagName : '';
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+    e.preventDefault();
+    walletBalance += 100000000000000;
+    updateWalletUI();
+    saveLocalAllState();
+    SFX.score();
+  }
+});
+
+function startBgmLoop() {
+  if (bgmTimer) clearInterval(bgmTimer);
+  bgmTimer = setInterval(() => {
+    if (!bgmEnabled) return;
+    const hCfg = HOLIDAY_CONFIGS[activeHolidayKey];
+    const notes = hCfg ? hCfg.notes : BGM_STYLES[bgmStyleIndex % BGM_STYLES.length].notes;
+    const note = notes[bgmStep % notes.length];
+    if (note > 0) SFX.tone(note, 0.2, hCfg ? 'triangle' : 'sawtooth', 0.26);
+    if (bgmStep % 2 === 0) SFX.tone(hCfg ? 130.81 : 98, 0.12, 'triangle', 0.34);
+    bgmStep++;
+  }, 240);
+}
+
+function toggleBGM() {
+  bgmEnabled = !bgmEnabled;
+  if (bgmEnabled) {
+    SFX.ensure();
+    startBgmLoop();
+  } else if (bgmTimer) {
+    clearInterval(bgmTimer);
+    bgmTimer = null;
+  }
+  updateBgmUI();
+  saveLocalAllState();
+  SFX.click();
+}
+
+function cycleBgmStyle() {
+  bgmStyleIndex = (bgmStyleIndex + 1) % BGM_STYLES.length;
+  updateBgmUI();
+  saveLocalAllState();
+  SFX.click();
+}
+
+function updateBgmUI() {
+  const topBtn = document.getElementById('btnToggleBgm');
+  if (topBtn) {
+    topBtn.textContent = bgmEnabled ? t('bgmOn') : t('bgmOff');
+  }
+  const styleLbl = document.getElementById('bgmStyleLabel');
+  if (styleLbl) {
+    const hCfg = HOLIDAY_CONFIGS[activeHolidayKey];
+    styleLbl.textContent = hCfg ? `${hCfg.name} 限定音樂` : BGM_STYLES[bgmStyleIndex % BGM_STYLES.length].name;
+  }
+}
+
+function detectRealHolidayKey(dateObj) {
+  const m = dateObj.getMonth() + 1;
+  const d = dateObj.getDate();
+  if ((m === 1 && d <= 3) || (m === 2 && d >= 10 && d <= 20)) return 'newyear';
+  if (m === 2 && d === 14) return 'valentine';
+  if (m === 4 && (d >= 1 && d <= 7)) return 'easter';
+  if (m === 10 && d === 10) return 'national';
+  if (m === 10 && d === 31) return 'halloween';
+  if (m === 12 && d >= 24 && d <= 25) return 'christmas';
+  return 'none';
+}
+
+function updateDateAndHolidayState(applyTheme = true) {
+  const now = new Date();
+  const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+  const dateStr = `今天 ${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${weekdays[now.getDay()]}`;
+  const dateEl = document.getElementById('todayDateText');
+  if (dateEl) dateEl.textContent = dateStr;
+
+  const effectiveOverride = isAdminUnlocked ? holidayOverride : 'auto';
+  activeHolidayKey = (effectiveOverride === 'auto') ? detectRealHolidayKey(now) : effectiveOverride;
+  const hCfg = HOLIDAY_CONFIGS[activeHolidayKey];
+  const badgeEl = document.getElementById('todayHolidayBadge');
+  if (badgeEl) {
+    if (hCfg) {
+      badgeEl.textContent = `${t('holidayPrefix')}${hCfg.name} (限定主題/音樂/遊戲/VIP 5折)`;
+      badgeEl.className = 'text-amber-300 font-extrabold animate-pulse';
+    } else {
+      badgeEl.textContent = t('noHoliday');
+      badgeEl.className = 'text-slate-400 font-semibold';
+    }
+  }
+  if (applyTheme && hCfg) {
+    document.body.style.background = hCfg.bg;
+  } else if (applyTheme) {
+    applyBackgroundTheme(selectedBgIndex, false);
+  }
+  updateBgmUI();
+}
+
+function promptAdminHolidayUnlock() {
+  const box = document.getElementById('adminPasswordBox');
+  const inp = document.getElementById('adminPwdInput');
+  if (box) {
+    box.classList.remove('hidden');
+    box.classList.add('flex');
+  }
+  if (inp) {
+    inp.value = '';
+    inp.focus();
+  }
+  SFX.click();
+}
+
+function verifyAdminHolidayPwd() {
+  const inp = document.getElementById('adminPwdInput');
+  const val = (inp?.value || '').trim();
+  if (val === '0408') {
+    isAdminUnlocked = true;
+    const box = document.getElementById('adminPasswordBox');
+    const btn = document.getElementById('btnUnlockAdminHoliday');
+    const sel = document.getElementById('holidayOverrideSelect');
+    const hint = document.getElementById('adminHolidayHint');
+    if (box) box.classList.add('hidden');
+    if (btn) btn.classList.add('hidden');
+    if (sel) {
+      sel.classList.remove('hidden');
+      sel.value = holidayOverride;
+    }
+    if (hint) hint.textContent = '✅ 管理員驗證通過（生日密碼 0408），已開放自由切換節日！';
+    updateDateAndHolidayState(true);
+    SFX.win();
+    showToast('✅ 管理員驗證成功！已解鎖節日切換功能', 'success');
+  } else {
+    SFX.lose();
+    showToast('❌ 密碼錯誤！提示：密碼是管理員的生日', 'warn');
+    if (inp) {
+      inp.value = '';
+      inp.focus();
+    }
+  }
+}
+
+function setHolidayOverride(val) {
+  if (!isAdminUnlocked) {
+    showToast('🔒 僅限管理員可切換節日！', 'warn');
+    return;
+  }
+  holidayOverride = val;
+  updateDateAndHolidayState(true);
+  renderUnlockMilestones();
+  renderFolder();
+  saveLocalAllState();
+  SFX.click();
+}
+
+function getAllThemes() {
+  return [...BRIGHT_THEMES, ...VIBRANT_THEMES, ...DARK_THEMES];
+}
+
+function applyBackgroundTheme(idx, persist = true) {
+  const all = getAllThemes();
+  selectedBgIndex = Math.max(0, Math.min(all.length - 1, idx));
+  if (!HOLIDAY_CONFIGS[activeHolidayKey]) {
+    document.body.style.background = all[selectedBgIndex];
+  }
+  if (persist) saveLocalAllState();
+}
+
+function renderColorPalettes() {
+  const makeSwatches = (containerId, list, offset) => {
+    const box = document.getElementById(containerId);
+    if (!box) return;
+    box.innerHTML = '';
+    list.forEach((bg, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'w-full aspect-square rounded-lg border border-white/30 hover:scale-110 transition shadow-sm';
+      btn.style.background = bg;
+      btn.title = `#${offset + i + 1}`;
+      btn.onclick = () => {
+        if (isAdminUnlocked) {
+          holidayOverride = 'none';
+          const hSel = document.getElementById('holidayOverrideSelect');
+          if (hSel) hSel.value = 'none';
+        }
+        updateDateAndHolidayState(false);
+        applyBackgroundTheme(offset + i, true);
+        SFX.click();
+      };
+      box.appendChild(btn);
+    });
+  };
+  makeSwatches('bgColorGrid', BRIGHT_THEMES, 0);
+  makeSwatches('vibrantColorGrid', VIBRANT_THEMES, 100);
+  makeSwatches('darkColorGrid', DARK_THEMES, 160);
+}
+
+function toggleMoreColorsPanel() {
+  moreColorsExpanded = !moreColorsExpanded;
+  const panel = document.getElementById('moreColorsPanel');
+  if (panel) {
+    panel.classList.toggle('hidden', !moreColorsExpanded);
+    panel.classList.toggle('flex', moreColorsExpanded);
+  }
+  SFX.click();
+}
+
+function changeLanguage(lang) {
+  currentLang = lang;
+  applyLanguageUI();
+  saveLocalAllState();
+  SFX.click();
+}
+
+function applyLanguageUI() {
+  const langSel = document.getElementById('languageSelect');
+  if (langSel) langSel.value = currentLang;
+  const setTxt = (id, key) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = t(key);
+  };
+  setTxt('appMainTitle', 'title');
+  setTxt('appSubTitle', 'subtitle');
+  setTxt('lblWallet', 'wallet');
+  setTxt('lblDonationBtn', 'donationBtn');
+  setTxt('lblRandomBtn', 'randomBtn');
+  setTxt('lblSettingsBtn', 'settingsBtn');
+  setTxt('lblSidebarTitle', 'sidebarTitle');
+  setTxt('btnGrid', 'gridBtn');
+  setTxt('btnList', 'listBtn');
+  setTxt('btnRestartGame', 'restartBtn');
+  setTxt('btnDownloadGame', 'downloadBtn');
+  setTxt('btnCloseGame', 'closeBtn');
+  setTxt('lblHudScore', 'scoreLbl');
+  setTxt('lblHudBest', 'bestLbl');
+
+  const sInp = document.getElementById('searchInput');
+  if (sInp) sInp.placeholder = t('searchPlaceholder');
+
+  const cheatBtn = document.getElementById('btnCheatToggle');
+  if (cheatBtn) cheatBtn.textContent = cheatModeEnabled ? t('cheatOn') : t('cheatOff');
+
+  updateBgmUI();
+  updateDateAndHolidayState(false);
+}
+
+function openSettingsModal() {
+  const m = document.getElementById('settingsModal');
+  if (m) {
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+  }
+  SFX.click();
+}
+
+function closeSettingsModal() {
+  const m = document.getElementById('settingsModal');
+  if (m) {
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  }
+  SFX.click();
+}
+
+// ============================================================================
+// 2. CATEGORIES, 167 GAMES DATABASE & VIP / HOLIDAY UNLOCKS
+// ============================================================================
+const CATEGORIES = [
+  { id: 'all', name: '全部知名遊戲', icon: '📂' },
+  { id: 'custom3d', name: '專屬自訂3D大作', icon: '⭐' },
+  { id: 'holiday', name: '節日限定特輯', icon: '🎉' },
+  { id: 'vip', name: '捐款解鎖 VIP 神作', icon: '👑' },
+  { id: 'arcade', name: '街機與迷宮', icon: '🕹️' },
+  { id: 'puzzle', name: '方塊與消除', icon: '🧩' },
+  { id: 'action', name: '動作與射擊', icon: '🚀' },
+  { id: 'board', name: '棋類與益智', icon: '♟️' },
+  { id: 'card', name: '紙牌與反應', icon: '🃏' }
+];
+
+const VIP_MILESTONES = [
+  { id: 'vip_snake', cost: 100, title: '黃金極限貪食蛇 VIP', icon: '🐍', file: 'vip_01_golden_snake.html', engine: 'snake', desc: '慈善捐款滿 $100 解鎖的黃金高速貪食蛇！' },
+  { id: 'vip_tetris', cost: 300, title: '鑽石霓虹俄羅斯方塊 VIP', icon: '🧱', file: 'vip_02_diamond_tetris.html', engine: 'tetris', desc: '慈善捐款滿 $300 解鎖的鑽石方塊神作！' },
+  { id: 'vip_breakout', cost: 600, title: '超光速雷射打磚塊 VIP', icon: '🏓', file: 'vip_03_laser_breakout.html', engine: 'breakout', desc: '慈善捐款滿 $600 解鎖的雙倍彈球打磚塊！' },
+  { id: 'vip_invaders', cost: 1000, title: '銀河霸主星際戰機 VIP', icon: '🛸', file: 'vip_04_galaxy_invaders.html', engine: 'invaders', desc: '慈善捐款滿 $1,000 解鎖的銀河艦隊防禦戰！' },
+  { id: 'vip_dino', cost: 1500, title: '侏羅紀暴龍極速衝刺 VIP', icon: '🦖', file: 'vip_05_jurassic_dino.html', engine: 'dino', desc: '慈善捐款滿 $1,500 解鎖的暴龍極限跑酷！' },
+  { id: 'vip_gomoku', cost: 2500, title: '宗師級五子棋對決 VIP', icon: '⚫', file: 'vip_06_master_gomoku.html', engine: 'gomoku', desc: '慈善捐款滿 $2,500 解鎖的五子棋宗師殿堂！' }
+];
+
+const HOLIDAY_GAMES = [
+  { id: 'hol_newyear', holiday: 'newyear', title: '新春紅包大作戰 (新年限定)', icon: '🧧', file: 'holiday_newyear_redpacket.html', engine: 'catcher', desc: '新年限定！接住從天而降的吉祥紅包與金元寶！' },
+  { id: 'hol_valentine', holiday: 'valentine', title: '邱比特愛心連連看 (情人節限定)', icon: '💘', file: 'holiday_valentine_hearts.html', engine: 'memory', desc: '情人節限定！配對所有浪漫愛心卡牌！' },
+  { id: 'hol_easter', holiday: 'easter', title: '復活節彩蛋尋寶 (復活節限定)', icon: '🥚', file: 'holiday_easter_eggs.html', engine: 'whack', desc: '復活節限定！快速點擊冒出來的繽紛復活節彩蛋！' },
+  { id: 'hol_national', holiday: 'national', title: '國慶煙火防衛隊 (國慶日限定)', icon: '🎆', file: 'holiday_national_fireworks.html', engine: 'invaders', desc: '國慶日限定！發射璀璨煙火守護夜空！' },
+  { id: 'hol_halloween', holiday: 'halloween', title: '萬聖節南瓜幽靈夜 (萬聖節限定)', icon: '🎃', file: 'holiday_halloween_pumpkin.html', engine: 'pacman', desc: '萬聖節限定！在迷宮中收集南瓜糖果躲避幽靈！' },
+  { id: 'hol_christmas', holiday: 'christmas', title: '聖誕老人禮物雪橇 (聖誕節限定)', icon: '🎄', file: 'holiday_christmas_santa.html', engine: 'flappy', desc: '聖誕節限定！駕馭馴鹿雪橇穿越煙囪送禮物！' }
+];
+
+const BASE_GAMES_SEED = [
+  ['俄羅斯方塊 (Tetris)', '🧱', 'puzzle', 'tetris'],
+  ['經典貪食蛇 (Snake)', '🐍', 'arcade', 'snake'],
+  ['小精靈吃豆人 (Pac-Man)', '🟡', 'arcade', 'pacman'],
+  ['經典打磚塊 (Breakout)', '🧱', 'arcade', 'breakout'],
+  ['經典乒乓球 (Pong)', '🏓', 'arcade', 'pong'],
+  ['太空侵略者 (Space Invaders)', '👾', 'action', 'invaders'],
+  ['小恐龍跳躍跑酷 (Dino Run)', '🦖', 'action', 'dino'],
+  ['飛揚小鳥 (Flappy Bird)', '🐦', 'action', 'flappy'],
+  ['五子棋 AI 對戰 (Gomoku)', '⚪', 'board', 'gomoku'],
+  ['記憶翻牌配對 (Memory Match)', '🃏', 'card', 'memory'],
+  ['數字華容道 15 拼圖 (15 Puzzle)', '🔢', 'board', 'puzzle15'],
+  ['瘋狂打地鼠 (Whack-a-Mole)', '🐹', 'card', 'whack'],
+  ['接金幣大作戰 (Coin Catcher)', '🪙', 'action', 'catcher'],
+  ['井字棋無敵版 (Tic-Tac-Toe)', '⭕', 'board', 'tictactoe'],
+  ['極速反應測試 (Reaction Test)', '⚡', 'card', 'reaction']
+];
+
+const EXTRA_TITLES = [
+  '超級瑪利歐跳躍', '炸彈超人迷宮', '坦克大戰 1990', '青蛙過河', '大金剛攀爬',
+  '小蜜蜂射擊', '雷電戰機', '魂斗羅突擊', '洛克人冒險', '薩爾達迷宮',
+  '寶石方陣', '糖果消消樂', '泡泡龍射擊', '魔法氣泡', '瑪利歐醫生',
+  '2048 數字合併', '踩地雷經典版', '數獨大師', '華容道曹操逃脫', '河內塔挑戰',
+  '黑白棋奧賽羅', '重力四子棋', '西洋棋殘局', '象棋暗棋對決', '跳棋大作戰',
+  '新接龍撲克', '經典 21 點', '比大小撲克', '快艇骰子', '賓果連線王',
+  '水果忍者切割', '黃金礦工抓金', '別踩白塊兒', '彈珠台 Pinball', '空氣曲棍球',
+  '保齡球全倒', '高爾夫推桿', '射箭神射手', '飛鏢紅心王', '籃球三分大賽',
+  '點球大戰足球', '賽車極速飄移', '越野摩托車', '潛水艇深海戰', '直升機救援',
+  '星際大戰 X 翼', '小行星射擊', '蜈蚣射擊戰', '大蜜蜂銀河', '雙截龍街機',
+  '快打旋風對決', '格鬥天王練習', '忍者外傳', '惡魔城冒險', '銀河戰士',
+  '星之卡比吸入', '音速小子衝刺', '耀西島冒險', '瓦利歐樂園', '皮克敏收集',
+  '動物森友會釣魚', '牧場物語種田', '星露谷挖礦', '泰拉瑞亞建造', '當個創世神 2D',
+  '幾何衝刺', '神廟逃亡', '地鐵跑酷', '憤怒鳥彈射', '割繩子吃糖果',
+  '植物大戰殭屍', '王國保衛戰', '氣球塔防', '瘟疫模擬器', '城市天際線迷你',
+  '模擬市民日常', '大富翁地產王', '三國志霸業', '信長之野望', '文明帝國迷你',
+  '帝國時代採集', '星海爭霸微操', '魔獸爭霸塔防', '英雄聯盟補刀', '傳說對決反應',
+  '皇室戰爭出牌', '荒野亂鬥射擊', '糖豆人闖關', 'Among Us 找內鬼', '鵝鴨殺推理',
+  'Wordle 猜單字', '猜數字 1A2B', '海戰棋艦隊', '數橋益智', '數迴連線',
+  '推箱子 Sokoban', '倉庫番進階', '水管工接管', '華容道三國', '七巧板拼圖',
+  '魔術方塊 2D', '找茬大家來', '記憶力大考驗', '音感節奏大師', '鋼琴塊衝刺',
+  '打字速度王', '算術心算王', '顏色辨識王', '手速點擊王', '平衡木大師',
+  '滑雪大冒險', '衝浪者聯盟', '滑板少年', '登山賽車', '卡車司機停車',
+  '消防員救火', '警察抓小偷', '海盜尋寶船', '西部牛仔決鬥', '太空狼人任務',
+  '機器人大戰', '變形金剛跑酷', '哥吉拉破壞王', '奧特曼打怪獸', '假面騎士變身',
+  '七龍珠氣功波', '火影忍者結印', '海賊王尋寶', '鬼滅之刃斬擊', '咒術迴戰領域',
+  '進擊的巨人立體機動', '寶可夢抓怪', '數碼寶貝進化', '遊戲王抽牌', '庫洛魔法使占卜',
+  '哆啦A夢銅鑼燒', '蠟筆小新動感超人', '名偵探柯南推理', '櫻桃小丸子猜拳', '麵包超人救援'
+];
+
+const ALL_GAMES = [];
+
+// Add Custom 3D Game (賣雞塊 - 3D 殭屍生存模式)
+ALL_GAMES.push({
+  id: 'custom_mc_zombie',
+  title: '賣雞塊 - 3D 殭屍生存模式',
+  icon: '🧱',
+  cat: 'custom3d',
+  file: '000_minecraft_zombie_3d.html',
+  engine: 'custom_mc',
+  desc: '您傳送的專屬 3D 麥塊生存遊戲！支援第一人稱視角、建造方塊、日夜交替與擊退殭屍。'
+});
+
+// Add 154 Classic Games to reach 167 total games (1 + 154 + 6 VIP + 6 Holiday = 167)
+for (let i = 0; i < 154; i++) {
+  const seed = BASE_GAMES_SEED[i % BASE_GAMES_SEED.length];
+  const title = i < BASE_GAMES_SEED.length ? seed[0] : `${EXTRA_TITLES[(i - BASE_GAMES_SEED.length) % EXTRA_TITLES.length]} (${seed[0].split(' ')[0]})`;
+  const numStr = String(i + 1).padStart(3, '0');
+  ALL_GAMES.push({
+    id: `game_${numStr}`,
+    title: title,
+    icon: seed[1],
+    cat: seed[2],
+    file: `${numStr}_${seed[3]}.html`,
+    engine: seed[3],
+    desc: `經典街機網頁版《${title}》，遊玩得分將等額累積至錢包！`
+  });
+}
+
+// Add 6 VIP Games
+VIP_MILESTONES.forEach(v => {
+  ALL_GAMES.push({
+    id: v.id,
+    title: v.title,
+    icon: v.icon,
+    cat: 'vip',
+    file: v.file,
+    engine: v.engine,
+    vipCost: v.cost,
+    desc: v.desc
+  });
+});
+
+// Add 6 Holiday Games
+HOLIDAY_GAMES.forEach(h => {
+  ALL_GAMES.push({
+    id: h.id,
+    title: h.title,
+    icon: h.icon,
+    cat: 'holiday',
+    file: h.file,
+    engine: h.engine,
+    holidayReq: h.holiday,
+    desc: h.desc
+  });
+});
+
+function getEffectiveVipCost(baseCost) {
+  const isSale = Boolean(HOLIDAY_CONFIGS[activeHolidayKey]) || adminDiscountEnabled;
+  return isSale ? Math.ceil(baseCost * 0.5) : baseCost;
+}
+
+function isGameLocked(game) {
+  if (game.vipCost) {
+    return myTotalDonated < getEffectiveVipCost(game.vipCost);
+  }
+  if (game.holidayReq) {
+    return activeHolidayKey !== game.holidayReq;
+  }
+  return false;
+}
+
+function setCategory(catId) {
+  currentCat = catId;
+  renderSidebar();
+  renderFolder();
+  SFX.click();
+}
+
+function setViewMode(mode) {
+  viewMode = mode;
+  const gBtn = document.getElementById('btnGrid');
+  const lBtn = document.getElementById('btnList');
+  if (gBtn && lBtn) {
+    gBtn.className = mode === 'grid' ? 'px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-600 text-white transition' : 'px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition';
+    lBtn.className = mode === 'list' ? 'px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-600 text-white transition' : 'px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition';
+  }
+  renderFolder();
+  SFX.click();
+}
+
+function renderSidebar() {
+  const sb = document.getElementById('categorySidebar');
+  if (!sb) return;
+  sb.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const count = cat.id === 'all' ? ALL_GAMES.length : ALL_GAMES.filter(g => g.cat === cat.id).length;
+    const active = currentCat === cat.id;
+    const btn = document.createElement('button');
+    btn.onclick = () => setCategory(cat.id);
+    btn.className = `px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-between gap-2 shrink-0 transition ${
+      active ? 'bg-indigo-600 text-white shadow-md' : 'bg-slate-950/60 hover:bg-slate-800 text-slate-300'
+    }`;
+    btn.innerHTML = `<span class="flex items-center gap-2 truncate"><span>${cat.icon}</span><span class="truncate">${cat.name}</span></span><span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono ${active ? 'bg-indigo-800 text-indigo-100' : 'bg-slate-800 text-slate-400'}">${count}</span>`;
+    sb.appendChild(btn);
+  });
+}
+
+function renderFolder() {
+  const container = document.getElementById('filesContainer');
+  if (!container) return;
+  const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+
+  const filtered = ALL_GAMES.filter(g => {
+    const matchCat = currentCat === 'all' || g.cat === currentCat;
+    const matchSearch = !q || g.title.toLowerCase().includes(q) || g.file.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+
+  const catObj = CATEGORIES.find(c => c.id === currentCat) || CATEGORIES[0];
+  const bc = document.getElementById('breadcrumbCurrent');
+  if (bc) bc.textContent = catObj.name;
+  const cnt = document.getElementById('itemCountLabel');
+  if (cnt) cnt.textContent = `${filtered.length} .html`;
+
+  container.innerHTML = '';
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-10 text-center text-slate-400 text-sm">找不到符合條件的遊戲檔案</div>`;
+    return;
+  }
+
+  if (viewMode === 'grid') {
+    const grid = document.createElement('div');
+    grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3';
+    filtered.forEach(game => {
+      const locked = isGameLocked(game);
+      const best = highScores[game.id] || 0;
+      const card = document.createElement('div');
+      card.onclick = () => launchGame(game.id);
+      card.className = `group cursor-pointer rounded-2xl p-3.5 border transition flex flex-col items-center text-center relative shadow ${
+        locked
+          ? 'bg-slate-950/75 border-slate-800/90 opacity-80 hover:border-pink-500/50'
+          : 'bg-slate-900/85 hover:bg-slate-800/95 border-slate-800 hover:border-indigo-500/60 hover:-translate-y-0.5'
+      }`;
+
+      let badgeHtml = '';
+      if (locked && game.vipCost) {
+        const effCost = getEffectiveVipCost(game.vipCost);
+        badgeHtml = `<span class="mt-1.5 px-2 py-0.5 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-300 text-[10px] font-bold">🔒 捐款 $${formatNumber(effCost)} 解鎖</span>`;
+      } else if (locked && game.holidayReq) {
+        const hName = HOLIDAY_CONFIGS[game.holidayReq]?.name || '節日限定';
+        badgeHtml = `<span class="mt-1.5 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-bold">🔒 僅限 ${hName}</span>`;
+      } else if (best > 0) {
+        badgeHtml = `<span class="mt-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold">🏆 ${formatNumber(best)}</span>`;
+      } else {
+        badgeHtml = `<span class="mt-1.5 text-[10px] font-mono text-slate-500 truncate w-full">${game.file}</span>`;
+      }
+
+      card.innerHTML = `
+        <div class="text-3xl sm:text-4xl mb-2 group-hover:scale-110 transition-transform">${locked ? '🔒' : game.icon}</div>
+        <div class="text-xs sm:text-sm font-bold text-white line-clamp-2 leading-snug">${game.title}</div>
+        ${badgeHtml}
+      `;
+      grid.appendChild(card);
+    });
+    container.appendChild(grid);
+  } else {
+    const list = document.createElement('div');
+    list.className = 'bg-slate-900/85 border border-slate-800 rounded-2xl divide-y divide-slate-800 overflow-hidden';
+    filtered.forEach(game => {
+      const locked = isGameLocked(game);
+      const best = highScores[game.id] || 0;
+      const row = document.createElement('div');
+      row.onclick = () => launchGame(game.id);
+      row.className = 'px-4 py-2.5 hover:bg-slate-800/80 cursor-pointer flex items-center justify-between gap-3 transition';
+      row.innerHTML = `
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="text-xl">${locked ? '🔒' : game.icon}</span>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-bold text-white truncate">${game.title}</div>
+            <div class="text-[11px] font-mono text-slate-400 truncate">${game.file}</div>
+          </div>
+        </div>
+        <div class="shrink-0 text-xs font-mono">
+          ${locked ? '<span class="text-pink-400 font-bold">未解鎖</span>' : `<span class="text-amber-400">BEST: ${formatNumber(best)}</span>`}
+        </div>
+      `;
+      list.appendChild(row);
+    });
+    container.appendChild(list);
+  }
+}
+
+// ============================================================================
+// 3. DONATION CENTER & PERMANENT LEADERBOARD
+// ============================================================================
+function openDonationModal() {
+  updateWalletUI();
+  const nameInp = document.getElementById('donorNameInput');
+  if (nameInp && savedDonorName && !nameInp.value) nameInp.value = savedDonorName;
+  renderUnlockMilestones();
+  renderLeaderboard();
+  const m = document.getElementById('donationModal');
+  if (m) {
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+  }
+  SFX.click();
+}
+
+function closeDonationModal() {
+  const m = document.getElementById('donationModal');
+  if (m) {
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  }
+  SFX.click();
+}
+
+function setQuickDonation(val) {
+  const inp = document.getElementById('donationAmountInput');
+  if (!inp) return;
+  inp.value = val === 'all' ? String(walletBalance) : String(val);
+  SFX.click();
+}
+
+function parseDonationAmount(raw) {
+  if (!raw) return 0;
+  const cleaned = String(raw).replace(/[,$\s]/g, '').trim();
+  if (/^\d+(\.\d+)?$/.test(cleaned)) return Math.floor(Number(cleaned));
+  const unitMap = { '十': 10, '百': 100, '千': 1000, '萬': 10000, '万': 10000, '億': 100000000, '亿': 100000000, '兆': 1000000000000 };
+  const numMap = { '零': 0, '一': 1, '壹': 1, '二': 2, '貳': 2, '兩': 2, '三': 3, '參': 3, '四': 4, '肆': 4, '五': 5, '伍': 5, '六': 6, '陸': 6, '七': 7, '柒': 7, '八': 8, '捌': 8, '九': 9, '玖': 9 };
+  let total = 0;
+  let current = 0;
+  for (const ch of cleaned) {
+    if (numMap[ch] !== undefined) {
+      current = numMap[ch];
+    } else if (unitMap[ch] !== undefined) {
+      const u = unitMap[ch];
+      if (u >= 10000) {
+        total = (total + (current || 1)) * u;
+        current = 0;
+      } else {
+        total += (current || 1) * u;
+        current = 0;
+      }
+    }
+  }
+  return Math.floor(total + current);
+}
+
+function submitDonation() {
+  const nameInp = document.getElementById('donorNameInput');
+  const amtInp = document.getElementById('donationAmountInput');
+  const donorName = (nameInp?.value || '').trim();
+  const amount = parseDonationAmount(amtInp?.value || '');
+
+  if (!donorName) {
+    showToast('請輸入捐款人姓名！', 'warn');
+    return;
+  }
+  if (amount <= 0) {
+    showToast('請輸入有效的捐款金額！', 'warn');
+    return;
+  }
+  if (amount > walletBalance) {
+    showToast('錢包餘額不足！可先遊玩遊戲賺取金幣或開啟外掛模式。', 'warn');
+    return;
+  }
+
+  walletBalance -= amount;
+  myTotalDonated += amount;
+  savedDonorName = donorName;
+
+  const existingIdx = leaderboardList.findIndex(item => item.name.trim().toLowerCase() === donorName.toLowerCase());
+  if (existingIdx >= 0) {
+    leaderboardList[existingIdx].name = donorName;
+    leaderboardList[existingIdx].amount += amount;
+  } else {
+    leaderboardList.push({ name: donorName, amount: amount });
+  }
+  leaderboardList = mergeLeaderboardLists(leaderboardList, []);
+
+  saveLocalBoardRaw(leaderboardList);
+  saveLocalAllState();
+
+  const updatedEntry = leaderboardList.find(item => item.name.trim().toLowerCase() === donorName.toLowerCase());
+  if (updatedEntry && typeof window.pushCloudDonorEntry === 'function') {
+    window.pushCloudDonorEntry(updatedEntry.name, updatedEntry.amount);
+  }
+
+  if (amtInp) amtInp.value = '';
+  updateWalletUI();
+  renderUnlockMilestones();
+  renderLeaderboard();
+  renderFolder();
+  SFX.win();
+  showToast(`💖 感謝 ${donorName} 捐款 $${formatNumber(amount)}！已永久登錄榮譽排行榜！`, 'success');
+}
+
+function renderUnlockMilestones() {
+  const listEl = document.getElementById('unlockMilestonesList');
+  if (!listEl) return;
+  const isSale = Boolean(HOLIDAY_CONFIGS[activeHolidayKey]) || adminDiscountEnabled;
+  listEl.innerHTML = '';
+  VIP_MILESTONES.forEach(m => {
+    const effCost = getEffectiveVipCost(m.cost);
+    const unlocked = myTotalDonated >= effCost;
+    const row = document.createElement('div');
+    row.className = `px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 ${
+      unlocked ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200' : 'bg-slate-900/90 border-slate-800 text-slate-300'
+    }`;
+    row.innerHTML = `
+      <div class="flex items-center gap-2 truncate">
+        <span>${unlocked ? '✅' : '🔒'}</span>
+        <span class="font-bold truncate">${m.title}</span>
+      </div>
+      <span class="font-mono font-bold shrink-0 ${unlocked ? 'text-emerald-400' : 'text-pink-400'}">
+        $${formatNumber(effCost)}${isSale && !unlocked ? ' (5折!)' : ''}
+      </span>
+    `;
+    listEl.appendChild(row);
+  });
+}
+
+function renderLeaderboard() {
+  const box = document.getElementById('leaderboardContainer');
+  if (!box) return;
+  box.innerHTML = '';
+  if (!leaderboardList || leaderboardList.length === 0) {
+    box.innerHTML = `<div class="text-xs text-slate-400 text-center py-8">目前尚無捐款紀錄，成為第一位永久留名的慈善家吧！</div>`;
+    return;
+  }
+  leaderboardList.forEach((entry, idx) => {
+    const rankIcon = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+    const row = document.createElement('div');
+    row.className = `px-3.5 py-2.5 rounded-xl border flex items-center justify-between gap-2 ${
+      idx === 0 ? 'bg-amber-500/15 border-amber-400/50' : 'bg-slate-900/90 border-slate-800'
+    }`;
+    row.innerHTML = `
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-sm font-extrabold w-7 text-center">${rankIcon}</span>
+        <span class="text-xs sm:text-sm font-bold text-white truncate">${entry.name}</span>
+      </div>
+      <span class="text-xs sm:text-sm font-mono font-extrabold text-emerald-400 shrink-0">$${formatNumber(entry.amount)}</span>
+    `;
+    box.appendChild(row);
+  });
+}
+
+function exportBackupJSON() {
+  const data = {
+    version: 3,
+    exportedAt: new Date().toISOString(),
+    wallet: walletBalance,
+    totalDonated: myTotalDonated,
+    donorName: savedDonorName,
+    highScores,
+    leaderboard: leaderboardList
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'gameos_permanent_backup.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('💾 永久備份檔已匯出下載！', 'success');
+}
+
+function importBackupJSON(event) {
+  const file = event.target?.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (typeof parsed.wallet === 'number') walletBalance = Math.max(walletBalance, parsed.wallet);
+      if (typeof parsed.totalDonated === 'number') myTotalDonated = Math.max(myTotalDonated, parsed.totalDonated);
+      if (parsed.donorName) savedDonorName = parsed.donorName;
+      if (parsed.highScores) highScores = { ...highScores, ...parsed.highScores };
+      if (Array.isArray(parsed.leaderboard)) {
+        leaderboardList = mergeLeaderboardLists(leaderboardList, parsed.leaderboard);
+        saveLocalBoardRaw(leaderboardList);
+      }
+      saveLocalAllState();
+      updateWalletUI();
+      renderUnlockMilestones();
+      renderLeaderboard();
+      renderFolder();
+      showToast('📂 備份檔還原成功！', 'success');
+    } catch (err) {
+      showToast('備份檔格式錯誤！', 'warn');
+    }
+  };
+  reader.readAsText(file);
+}
+
+// ============================================================================
+// 4. GAME LAUNCHER, SCORE REWARD SYSTEM & 15 REAL PLAYABLE ENGINES
+// ============================================================================
+function launchRandomGame() {
+  const unlocked = ALL_GAMES.filter(g => !isGameLocked(g));
+  if (unlocked.length === 0) return;
+  const pick = unlocked[Math.floor(Math.random() * unlocked.length)];
+  launchGame(pick.id);
+}
+
+function launchGame(gameId) {
+  const game = ALL_GAMES.find(g => g.id === gameId);
+  if (!game) return;
+
+  if (isGameLocked(game)) {
+    if (game.vipCost) {
+      showToast(`🔒 此為 VIP 神作！請先在捐款中心累計捐款滿 $${formatNumber(getEffectiveVipCost(game.vipCost))}`, 'warn');
+      openDonationModal();
+    } else if (game.holidayReq) {
+      const hName = HOLIDAY_CONFIGS[game.holidayReq]?.name || '指定節日';
+      showToast(`🔒 此為「${hName}」限定遊戲！可在設定中的節日切換器搶先體驗`, 'warn');
+    }
+    return;
+  }
+
+  cleanupActiveGame();
+  currentGame = game;
+  lastTrackedGameScore = 0;
+
+  const recentEl = document.getElementById('recentPlayedLabel');
+  if (recentEl) recentEl.textContent = `最近遊玩：${game.icon} ${game.title}`;
+
+  document.getElementById('modalGameIcon').textContent = game.icon;
+  document.getElementById('modalGameTitle').textContent = game.title;
+  document.getElementById('modalGameFile').textContent = game.file;
+  document.getElementById('modalGameDesc').textContent = game.desc;
+  document.getElementById('hudScore').textContent = '0';
+  document.getElementById('hudBest').textContent = formatNumber(highScores[game.id] || 0);
+  document.getElementById('hudStatus').textContent = t('statusPlaying');
+
+  const modal = document.getElementById('gameModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+
+  SFX.ensure();
+  SFX.click();
+  mountGameEngine(game);
+}
+
+function cleanupActiveGame() {
+  if (typeof activeCleanup === 'function') {
+    try { activeCleanup(); } catch (e) {}
+    activeCleanup = null;
+  }
+}
+
+function restartCurrentGame() {
+  if (!currentGame) return;
+  launchGame(currentGame.id);
+}
+
+function closeGameModal() {
+  cleanupActiveGame();
+  currentGame = null;
+  const modal = document.getElementById('gameModal');
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+  renderFolder();
+  SFX.click();
+}
+
+function reportGameScore(newScore, statusText) {
+  if (!currentGame) return;
+  const rawScore = Math.max(0, Math.floor(newScore));
+  const effectiveScore = adminDoubleScoreEnabled ? rawScore * 2 : rawScore;
+  const diff = effectiveScore - lastTrackedGameScore;
+  if (diff > 0) {
+    walletBalance += diff;
+    updateWalletUI();
+  }
+  lastTrackedGameScore = effectiveScore;
+
+  const prevBest = highScores[currentGame.id] || 0;
+  if (effectiveScore > prevBest) {
+    highScores[currentGame.id] = effectiveScore;
+  }
+  saveLocalAllState();
+
+  const hudS = document.getElementById('hudScore');
+  if (hudS) hudS.textContent = adminDoubleScoreEnabled ? `${formatNumber(effectiveScore)} (2X)` : formatNumber(effectiveScore);
+  const hudB = document.getElementById('hudBest');
+  if (hudB) hudB.textContent = formatNumber(highScores[currentGame.id] || 0);
+  if (statusText) {
+    const st = document.getElementById('hudStatus');
+    if (st) st.textContent = statusText;
+  }
+}
+
+function triggerVirtualKey(code) {
+  window.dispatchEvent(new KeyboardEvent('keydown', { code, key: code }));
+  setTimeout(() => window.dispatchEvent(new KeyboardEvent('keyup', { code, key: code })), 90);
+}
+
+function getCustomMcHtml() {
+  return `<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>賣雞塊 - 殭屍生存模式</title>
+    <link rel="icon" href="data:,">
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #87CEEB; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; }
+        #crosshair {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 20px; height: 20px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10;
+        }
+        #crosshair::before, #crosshair::after {
+            content: ''; position: absolute; background: rgba(255, 255, 255, 0.8);
+        }
+        #crosshair::before { top: 9px; left: 0; width: 20px; height: 2px; }
+        #crosshair::after { top: 0; left: 9px; width: 2px; height: 20px; }
+        #password-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #87CEEB;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        .password-box {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            border: 2px solid #555;
+        }
+        #password-input {
+            font-size: 24px;
+            padding: 10px;
+            width: 200px;
+            text-align: center;
+            border-radius: 8px;
+            border: none;
+            margin: 20px 0;
+            outline: none;
+            font-family: monospace;
+        }
+        #blocker {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            z-index: 20;
+            text-align: center;
+        }
+        #blocker h1 { font-size: 3rem; margin-bottom: 10px; text-shadow: 2px 2px 0 #000; }
+        #blocker p { font-size: 1.2rem; text-shadow: 1px 1px 0 #000; margin: 5px 0; }
+        #ui-layer {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            color: white;
+            font-weight: bold;
+            pointer-events: none;
+            text-shadow: 2px 2px 0 #000;
+        }
+        #timer-display { font-size: 28px; margin-bottom: 5px; }
+        #health-bar { font-size: 24px; }
+        #hunger-bar { font-size: 24px; margin-top: 5px; }
+        #top-right-ui {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+            text-align: right;
+            color: white;
+            font-weight: bold;
+            text-shadow: 2px 2px 0 #000;
+        }
+        #day-counter { font-size: 32px; }
+        #hotbar {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 10px;
+            border-radius: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .slot {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #555;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 5px;
+            text-shadow: 1px 1px 0 #000;
+            cursor: pointer;
+        }
+        .slot.active {
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.4);
+            transform: scale(1.1);
+        }
+        .slot-num { color: #ccc; font-size: 11px; margin-top: 5px; }
+        #damage-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #ff0000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 15;
+        }
+        #respawn-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(100, 0, 0, 0.8);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            z-index: 50;
+        }
+        #respawn-screen h1 { font-size: 4rem; color: #ff5555; text-shadow: 3px 3px 0 #000; margin-bottom: 20px; }
+        .btn {
+            background: #4CAF50; color: white; border: 2px solid #fff;
+            padding: 15px 30px; font-size: 24px; cursor: pointer;
+            border-radius: 8px; font-weight: bold; transition: 0.2s;
+        }
+        .btn:hover { background: #45a049; transform: scale(1.05); }
+    </style>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/"
+            }
+        }
+    <\/script>
+</head>
+<body>
+    <div id="password-screen">
+        <div class="password-box">
+            <h1 style="margin-top: 0; text-shadow: 2px 2px 0 #000;">🔒 遊戲已上鎖</h1>
+            <p>請輸入密碼以進入遊戲</p>
+            <input type="password" id="password-input" placeholder="請輸入密碼" maxlength="4">
+            <br>
+            <button class="btn" id="password-btn">解鎖</button>
+            <p id="password-error" style="color: #ff5555; display: none; margin-top: 15px; font-weight: bold;">❌ 密碼錯誤！</p>
+        </div>
+    </div>
+    <div id="crosshair"></div>
+    <div id="damage-overlay"></div>
+    <div id="ui-layer">
+        <div id="timer-display">☀️ 白天 01:00</div>
+        <div id="health-bar">❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️</div>
+        <div id="hunger-bar">🍖🍖🍖🍖🍖🍖🍖🍖🍖🍖</div>
+    </div>
+    <div id="top-right-ui">
+        <div id="day-counter">第 1 天</div>
+    </div>
+    <div id="hotbar">
+        <div class="slot active" id="slot-1" data-type="wood">🪵木頭<div class="slot-num">[1]</div></div>
+        <div class="slot" id="slot-2" data-type="dirt">🟫泥土<div class="slot-num">[2]</div></div>
+        <div class="slot" id="slot-3" data-type="leaves">🌿樹葉<div class="slot-num">[3]</div></div>
+        <div class="slot" id="slot-4" data-type="grass">🟩草地<div class="slot-num">[4]</div></div>
+        <div class="slot" id="slot-5" data-type="torch">🔥火把<div class="slot-num">[5]</div></div>
+        <div class="slot" id="slot-6" data-type="glass">🧊玻璃<div class="slot-num">[6]</div></div>
+        <div class="slot" id="slot-7" data-type="door">🚪木門<div class="slot-num">[7]</div></div>
+        <div class="slot" id="slot-8" data-type="pig">🐷小豬<div class="slot-num">[8]</div></div>
+        <div class="slot" id="slot-9" data-type="fence">🚧柵欄<div class="slot-num">[9]</div></div>
+        <div class="slot" id="slot-0" data-type="beef" style="display: none;">🥩牛肉*0<div class="slot-num">[0]</div></div>
+    </div>
+    <div id="blocker">
+        <h1>賣雞塊</h1>
+        <p>點擊畫面開始遊戲</p>
+    </div>
+    <div id="respawn-screen">
+        <h1>你死掉了！</h1>
+        <button class="btn" id="btn-respawn">重新復活</button>
+    </div>
+    <script type="module">
+        import * as THREE from 'three';
+        import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
+        let camera, scene, renderer, controls;
+        let raycaster;
+        const objects = [];
+        const blockMap = new Map();
+        const blockGeo = new THREE.BoxGeometry(1, 1, 1);
+        const doorGeo = new THREE.BoxGeometry(1, 1, 0.15);
+        const zombieGeo = new THREE.BoxGeometry(0.8, 1.8, 0.8);
+        const animalGeo = new THREE.BoxGeometry(0.8, 0.8, 0.8);
+        let hemisphereLight, dirLight;
+        let isDay = true;
+        let timeRemaining = 60;
+        let lastDisplayedSeconds = -1;
+        let playerHealth = 10;
+        let playerHunger = 10;
+        let beefCount = 0;
+        let hungerDropTimer = 0;
+        let starvationTimer = 0;
+        let isDead = false;
+        let invulnerableTime = 0;
+        let dayCount = 1;
+        const zombies = [];
+        let zombieMats;
+        const animals = [];
+        let pigMats, cowMats;
+        let dayColor = new THREE.Color(0x87CEEB);
+        let nightColor = new THREE.Color(0x050515);
+        const velocity = new THREE.Vector3();
+        const direction = new THREE.Vector3();
+        let moveForward = false; let moveBackward = false;
+        let moveLeft = false; let moveRight = false;
+        let jumpPressed = false;
+        let canJump = false;
+        let prevTime = performance.now();
+        const materials = {};
+        let currentBlockType = 'wood';
+        init();
+        animate();
+        function init() {
+            scene = new THREE.Scene();
+            scene.background = dayColor;
+            scene.fog = new THREE.Fog(dayColor, 20, 60);
+            hemisphereLight = new THREE.HemisphereLight(0xeeeeff, 0x777788, 0.75);
+            hemisphereLight.position.set(0.5, 1, 0.75);
+            scene.add(hemisphereLight);
+            dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+            dirLight.position.set(20, 40, 20);
+            scene.add(dirLight);
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            document.body.appendChild(renderer.domElement);
+            controls = new PointerLockControls(camera, document.body);
+            controls.getObject().position.set(0, 10, 0);
+            scene.add(controls.getObject());
+            const blocker = document.getElementById('blocker');
+            const pwdScreen = document.getElementById('password-screen');
+            const pwdInput = document.getElementById('password-input');
+            const pwdBtn = document.getElementById('password-btn');
+            const pwdError = document.getElementById('password-error');
+            function checkPassword() {
+                if (pwdInput.value === '6767') {
+                    pwdScreen.style.display = 'none';
+                    blocker.style.display = 'flex';
+                } else {
+                    pwdError.style.display = 'block';
+                    pwdInput.value = '';
+                    pwdInput.focus();
+                }
+            }
+            pwdBtn.addEventListener('click', checkPassword);
+            pwdInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') checkPassword();
+            });
+            pwdInput.focus();
+            blocker.addEventListener('click', () => {
+                if (!isDead) controls.lock();
+            });
+            controls.addEventListener('lock', () => {
+                blocker.style.display = 'none';
+            });
+            controls.addEventListener('unlock', () => {
+                if (!isDead) {
+                    blocker.style.display = 'flex';
+                }
+            });
+            document.getElementById('btn-respawn').addEventListener('click', respawn);
+            setupMaterials();
+            generateWorld();
+            updateHealthUI();
+            updateHungerUI();
+            updateBeefSlot();
+            updateDayCounter();
+            raycaster = new THREE.Raycaster();
+            document.addEventListener('keydown', onKeyDown);
+            document.addEventListener('keyup', onKeyUp);
+            document.addEventListener('mousedown', onDocumentMouseDown);
+            window.addEventListener('resize', onWindowResize);
+        }
+        function setupMaterials() {
+            const createCanvasTexture = (renderFn) => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 16; canvas.height = 16;
+                const ctx = canvas.getContext('2d');
+                renderFn(ctx);
+                const tex = new THREE.CanvasTexture(canvas);
+                tex.magFilter = THREE.NearestFilter;
+                tex.minFilter = THREE.NearestFilter;
+                return tex;
+            };
+            const noise = (ctx, baseColor, vary) => {
+                for(let i=0; i<16; i++) {
+                    for(let j=0; j<16; j++) {
+                        let c = baseColor.map(v => Math.max(0, Math.min(255, v + (Math.random()-0.5)*vary)));
+                        ctx.fillStyle = \`rgb(\${c[0]},\${c[1]},\${c[2]})\`;
+                        ctx.fillRect(i, j, 1, 1);
+                    }
+                }
+            };
+            const texDirt = createCanvasTexture(ctx => noise(ctx, [92, 64, 51], 20));
+            const texGrassTop = createCanvasTexture(ctx => noise(ctx, [76, 154, 42], 20));
+            const texGrassSide = createCanvasTexture(ctx => {
+                noise(ctx, [92, 64, 51], 20);
+                ctx.fillStyle = '#4C9A2A';
+                ctx.fillRect(0,0,16,4);
+                for(let i=0;i<16;i++) if(Math.random()>0.5) ctx.fillRect(i,4,1,1);
+            });
+            const texWood = createCanvasTexture(ctx => {
+                ctx.fillStyle='#8B5A2B'; ctx.fillRect(0,0,16,16);
+                ctx.fillStyle='#6B3A0B'; ctx.fillRect(0,4,16,1); ctx.fillRect(0,10,16,1);
+            });
+            const texLeaves = createCanvasTexture(ctx => noise(ctx, [34, 139, 34], 30));
+            const texGlass = createCanvasTexture(ctx => {
+                ctx.fillStyle = 'rgba(150, 200, 255, 0.3)'; ctx.fillRect(0,0,16,16);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'; ctx.lineWidth = 2; ctx.strokeRect(1,1,14,14);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.6)'; ctx.fillRect(2, 2, 4, 4);
+            });
+            const texTorch = createCanvasTexture(ctx => {
+                ctx.fillStyle = '#FFCC00'; ctx.fillRect(0,0,16,16);
+                ctx.fillStyle = '#FFAA00'; ctx.fillRect(2,2,12,12);
+                ctx.fillStyle = '#FFFF66'; ctx.fillRect(4,4,8,8);
+            });
+            const texDoor = createCanvasTexture(ctx => {
+                ctx.fillStyle = '#8B5A2B'; ctx.fillRect(0,0,16,16);
+                ctx.fillStyle = '#5C3A18'; ctx.fillRect(1,1,14,14);
+                ctx.fillStyle = '#8B5A2B'; ctx.fillRect(2,2,12,5);
+                ctx.fillRect(2,9,12,5);
+                ctx.fillStyle = '#DAA520'; ctx.fillRect(12,7,2,2);
+            });
+            const texFence = createCanvasTexture(ctx => {
+                ctx.clearRect(0, 0, 16, 16);
+                ctx.fillStyle = '#8B5A2B';
+                ctx.fillRect(2, 0, 4, 16); ctx.fillRect(10, 0, 4, 16);
+                ctx.fillRect(0, 3, 16, 3); ctx.fillRect(0, 10, 16, 3);
+            });
+            const texZombieFace = createCanvasTexture(ctx => {
+                noise(ctx, [30, 89, 40], 10);
+                ctx.fillStyle = '#000000'; ctx.fillRect(2,4,4,4); ctx.fillRect(10,4,4,4); ctx.fillRect(4,10,8,2);
+            });
+            const texZombieSkin = createCanvasTexture(ctx => noise(ctx, [30, 89, 40], 10));
+            const glowColor = 0x22aa22;
+            zombieMats = [
+                new THREE.MeshLambertMaterial({ map: texZombieSkin, emissive: glowColor, emissiveIntensity: 0.6 }),
+                new THREE.MeshLambertMaterial({ map: texZombieSkin, emissive: glowColor, emissiveIntensity: 0.6 }),
+                new THREE.MeshLambertMaterial({ map: texZombieSkin, emissive: glowColor, emissiveIntensity: 0.6 }),
+                new THREE.MeshLambertMaterial({ map: texZombieSkin, emissive: glowColor, emissiveIntensity: 0.6 }),
+                new THREE.MeshLambertMaterial({ map: texZombieFace, emissive: glowColor, emissiveIntensity: 0.8 }),
+                new THREE.MeshLambertMaterial({ map: texZombieSkin, emissive: glowColor, emissiveIntensity: 0.6 })
+            ];
+            const texPigFace = createCanvasTexture(ctx => {
+                noise(ctx, [255, 182, 193], 10);
+                ctx.fillStyle = '#000000'; ctx.fillRect(4,6,2,2); ctx.fillRect(10,6,2,2);
+                ctx.fillStyle = '#ff88aa'; ctx.fillRect(6,10,4,3);
+            });
+            const texPigSkin = createCanvasTexture(ctx => noise(ctx, [255, 182, 193], 10));
+            pigMats = [
+                new THREE.MeshLambertMaterial({ map: texPigSkin }), new THREE.MeshLambertMaterial({ map: texPigSkin }),
+                new THREE.MeshLambertMaterial({ map: texPigSkin }), new THREE.MeshLambertMaterial({ map: texPigSkin }),
+                new THREE.MeshLambertMaterial({ map: texPigFace }), new THREE.MeshLambertMaterial({ map: texPigSkin })
+            ];
+            const texCowFace = createCanvasTexture(ctx => {
+                ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0,0,16,16);
+                ctx.fillStyle = '#000000'; ctx.fillRect(2,2,4,4); ctx.fillRect(10,8,5,5);
+                ctx.fillStyle = '#000000'; ctx.fillRect(4,6,2,2); ctx.fillRect(10,6,2,2);
+                ctx.fillStyle = '#FFB6C1'; ctx.fillRect(5,10,6,4);
+            });
+            const texCowSkin = createCanvasTexture(ctx => {
+                ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0,0,16,16);
+                ctx.fillStyle = '#000000'; ctx.fillRect(0,0,6,5); ctx.fillRect(10,2,6,7);
+            });
+            cowMats = [
+                new THREE.MeshLambertMaterial({ map: texCowSkin }), new THREE.MeshLambertMaterial({ map: texCowSkin }),
+                new THREE.MeshLambertMaterial({ map: texCowSkin }), new THREE.MeshLambertMaterial({ map: texCowSkin }),
+                new THREE.MeshLambertMaterial({ map: texCowFace }), new THREE.MeshLambertMaterial({ map: texCowSkin })
+            ];
+            materials.dirt = new THREE.MeshLambertMaterial({ map: texDirt });
+            materials.grass = [
+                new THREE.MeshLambertMaterial({ map: texGrassSide }),
+                new THREE.MeshLambertMaterial({ map: texGrassSide }),
+                new THREE.MeshLambertMaterial({ map: texGrassTop }),
+                materials.dirt,
+                new THREE.MeshLambertMaterial({ map: texGrassSide }),
+                new THREE.MeshLambertMaterial({ map: texGrassSide })
+            ];
+            materials.wood = new THREE.MeshLambertMaterial({ map: texWood });
+            materials.leaves = new THREE.MeshLambertMaterial({ map: texLeaves, transparent: true, opacity: 0.9 });
+            materials.glass = new THREE.MeshLambertMaterial({ map: texGlass, transparent: true, opacity: 0.8 });
+            materials.torch = new THREE.MeshLambertMaterial({ map: texTorch, emissive: 0xffaa00, emissiveIntensity: 0.6 });
+            materials.door = new THREE.MeshLambertMaterial({ map: texDoor });
+            materials.fence = new THREE.MeshLambertMaterial({ map: texFence, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide });
+        }
+        function addBlock(x, y, z, mat, type='block') {
+            const key = \`\${Math.round(x)},\${Math.round(y)},\${Math.round(z)}\`;
+            if (blockMap.has(key)) return;
+            const geo = (type === 'door') ? doorGeo : blockGeo;
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.position.set(x, y, z);
+            mesh.userData.type = type;
+            if (type === 'door') mesh.userData.isOpen = false;
+            mesh.name = key;
+            if (type === 'torch') {
+                const light = new THREE.PointLight(0xffaa00, 1.5, 12);
+                light.position.set(x, y, z);
+                scene.add(light);
+                mesh.userData.light = light;
+            }
+            scene.add(mesh);
+            objects.push(mesh);
+            blockMap.set(key, mesh);
+        }
+        function removeBlock(mesh) {
+            scene.remove(mesh);
+            if (mesh.userData.light) scene.remove(mesh.userData.light);
+            const idx = objects.indexOf(mesh);
+            if(idx > -1) objects.splice(idx, 1);
+            if(mesh.name) blockMap.delete(mesh.name);
+            if (mesh.userData.type === 'zombie') {
+                const zIdx = zombies.indexOf(mesh);
+                if(zIdx > -1) zombies.splice(zIdx, 1);
+            } else if (mesh.userData.type === 'pig' || mesh.userData.type === 'cow') {
+                const aIdx = animals.indexOf(mesh);
+                if(aIdx > -1) animals.splice(aIdx, 1);
+            }
+        }
+        function generateWorld() {
+            for (let x = -30; x <= 30; x++) {
+                for (let z = -30; z <= 30; z++) {
+                    let h = Math.floor(Math.sin(x/8)*3 + Math.cos(z/8)*3);
+                    for (let y = h - 1; y <= h; y++) {
+                        let mat = (y === h && y >= 0) ? materials.grass : materials.dirt;
+                        addBlock(x, y, z, mat);
+                    }
+                    if (h >= 0 && Math.random() < 0.03 && (Math.abs(x) > 6 || Math.abs(z) > 6)) {
+                        generateTree(x, h + 1, z);
+                    }
+                }
+            }
+            let housesBuilt = 1;
+            let attempts = 0;
+            while (housesBuilt < 5 && attempts < 200) {
+                let cx = Math.floor((Math.random() - 0.5) * 46);
+                let cz = Math.floor((Math.random() - 0.5) * 46);
+                let baseY = Math.floor(Math.sin(cx/8)*3 + Math.cos(cz/8)*3);
+                if (baseY >= 0 && Math.hypot(cx, cz) > 8) {
+                    buildHouse(cx, cz);
+                    housesBuilt++;
+                }
+                attempts++;
+            }
+            spawnAnimals(8, 'cow');
+            let spawnY = Math.floor(Math.sin(0)*3 + Math.cos(0)*3) + 2;
+            controls.getObject().position.set(0, Math.max(5, spawnY), 0);
+        }
+        function generateTree(x, baseY, z) {
+            for(let y=0; y<4; y++) addBlock(x, baseY+y, z, materials.wood);
+            for(let lx = x-2; lx <= x+2; lx++) {
+                for(let lz = z-2; lz <= z+2; lz++) {
+                    for(let ly = baseY+2; ly <= baseY+4; ly++) {
+                        if (lx===x && lz===z && ly<=baseY+3) continue;
+                        if (Math.abs(lx-x)===2 && Math.abs(lz-z)===2 && Math.random()>0.5) continue;
+                        addBlock(lx, ly, lz, materials.leaves);
+                    }
+                }
+            }
+            addBlock(x, baseY+5, z, materials.leaves);
+        }
+        function buildHouse(cx, cz) {
+            let baseY = Math.floor(Math.sin(cx/8)*3 + Math.cos(cz/8)*3) + 1;
+            for(let x = cx - 3; x <= cx + 3; x++) {
+                for(let z = cz - 3; z <= cz + 3; z++) {
+                    for(let y = baseY; y <= baseY + 6; y++) {
+                        const key = \`\${Math.round(x)},\${Math.round(y)},\${Math.round(z)}\`;
+                        if (blockMap.has(key)) removeBlock(blockMap.get(key));
+                    }
+                    const floorKey = \`\${Math.round(x)},\${Math.round(baseY-1)},\${Math.round(z)}\`;
+                    if (!blockMap.has(floorKey)) addBlock(x, baseY - 1, z, materials.dirt);
+                }
+            }
+            for(let x = cx - 3; x <= cx + 3; x++) {
+                for(let z = cz - 3; z <= cz + 3; z++) {
+                    addBlock(x, baseY, z, materials.wood);
+                    if (x === cx - 3 || x === cx + 3 || z === cz - 3 || z === cz + 3) {
+                        addBlock(x, baseY+1, z, materials.wood);
+                        addBlock(x, baseY+2, z, materials.wood);
+                        addBlock(x, baseY+3, z, materials.wood);
+                    }
+                    addBlock(x, baseY+4, z, materials.wood);
+                }
+            }
+            const doorKey1 = \`\${cx},\${baseY+1},\${cz+3}\`;
+            const doorKey2 = \`\${cx},\${baseY+2},\${cz+3}\`;
+            if(blockMap.has(doorKey1)) removeBlock(blockMap.get(doorKey1));
+            if(blockMap.has(doorKey2)) removeBlock(blockMap.get(doorKey2));
+            addBlock(cx, baseY+1, cz+3, materials.door, 'door');
+            addBlock(cx, baseY+2, cz+3, materials.door, 'door');
+            addBlock(cx, baseY, cz + 4, materials.wood);
+            addBlock(cx + 1, baseY, cz + 4, materials.wood);
+            addBlock(cx - 1, baseY, cz + 4, materials.wood);
+            for (let step = 0; step <= 4; step++) {
+                let zPos = cz + 3 - step;
+                let stepY = baseY + step;
+                for (let y = baseY; y <= stepY; y++) {
+                    addBlock(cx + 4, y, zPos, materials.wood);
+                    addBlock(cx + 5, y, zPos, materials.wood);
+                }
+            }
+        }
+        function updateHealthUI() {
+            let hearts = "";
+            for(let i=0; i<10; i++) hearts += (i < playerHealth) ? "❤️" : "🖤";
+            document.getElementById('health-bar').innerText = hearts;
+        }
+        function updateHungerUI() {
+            let meats = "";
+            for(let i=0; i<10; i++) meats += (i < playerHunger) ? "🍖" : "🦴";
+            document.getElementById('hunger-bar').innerText = meats;
+        }
+        function updateBeefSlot() {
+            const slot0 = document.getElementById('slot-0');
+            if (beefCount > 0) {
+                slot0.style.display = 'flex';
+                slot0.innerHTML = \`🥩牛肉*\${beefCount}<div class="slot-num">[0]</div>\`;
+            } else {
+                slot0.style.display = 'none';
+                if (currentBlockType === 'beef') {
+                    selectSlot('1', 'wood');
+                }
+            }
+        }
+        function updateDayCounter() {
+            document.getElementById('day-counter').innerText = isDay ? \`第 \${dayCount} 天\` : \`第 \${dayCount} 晚\`;
+        }
+        function takeDamage(amount) {
+            if (isDead) return;
+            playerHealth -= amount;
+            invulnerableTime = 1.0;
+            updateHealthUI();
+            const overlay = document.getElementById('damage-overlay');
+            overlay.style.opacity = 0.5;
+            setTimeout(() => { overlay.style.opacity = 0; }, 200);
+            if (playerHealth <= 0) {
+                isDead = true;
+                controls.unlock();
+                document.getElementById('respawn-screen').style.display = 'flex';
+                document.getElementById('blocker').style.display = 'none';
+            }
+        }
+        function respawn() {
+            playerHealth = 10;
+            playerHunger = 10;
+            beefCount = 0;
+            updateBeefSlot();
+            updateHealthUI();
+            updateHungerUI();
+            let spawnY = Math.floor(Math.sin(0)*3 + Math.cos(0)*3) + 2;
+            controls.getObject().position.set(0, Math.max(5, spawnY), 0);
+            velocity.set(0,0,0);
+            document.getElementById('respawn-screen').style.display = 'none';
+            isDead = false;
+            document.getElementById('blocker').style.display = 'flex';
+        }
+        function getValidSpawnPosition(playerPos) {
+            let attempts = 0;
+            while (attempts < 50) {
+                let distance = 10 + Math.random() * 20;
+                let angle = Math.random() * Math.PI * 2;
+                let px = Math.round(playerPos.x + Math.cos(angle) * distance);
+                let pz = Math.round(playerPos.z + Math.sin(angle) * distance);
+                let highestY = -100;
+                let highestType = null;
+                for (let y = 20; y >= -5; y--) {
+                    let key = \`\${px},\${y},\${pz}\`;
+                    if (blockMap.has(key)) {
+                        highestY = y;
+                        highestType = blockMap.get(key).userData.type;
+                        break;
+                    }
+                }
+                if (highestY > -50 && highestType !== 'wood' && highestType !== 'leaves' && highestType !== 'glass') {
+                    return new THREE.Vector3(px, highestY + 1.5, pz);
+                }
+                attempts++;
+            }
+            return new THREE.Vector3(playerPos.x, 30, playerPos.z);
+        }
+        function spawnZombies(count) {
+            const playerPos = controls.getObject().position;
+            for(let i=0; i<count; i++) {
+                const spawnPos = getValidSpawnPosition(playerPos);
+                const zombie = new THREE.Mesh(zombieGeo, zombieMats);
+                zombie.position.copy(spawnPos);
+                zombie.userData = { type: 'zombie', velocity: new THREE.Vector3(0,0,0), speed: 4.5, grounded: false };
+                const glowLight = new THREE.PointLight(0x22ff22, 1.2, 8);
+                glowLight.position.set(0, 0, 0);
+                zombie.add(glowLight);
+                scene.add(zombie); zombies.push(zombie); objects.push(zombie);
+            }
+        }
+        function despawnZombies() {
+            [...zombies].forEach(z => removeBlock(z));
+        }
+        function spawnAnimals(count, type) {
+            const mats = (type === 'cow') ? cowMats : pigMats;
+            for(let i=0; i<count; i++) {
+                const spawnPos = getValidSpawnPosition(controls.getObject().position);
+                const animal = new THREE.Mesh(animalGeo, mats);
+                animal.position.copy(spawnPos);
+                animal.userData = { type: type, velocity: new THREE.Vector3(0,0,0), speed: 1.5, moveDir: new THREE.Vector3(), timer: 0 };
+                scene.add(animal); animals.push(animal); objects.push(animal);
+            }
+        }
+        function onKeyDown(event) {
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(event.code)) event.preventDefault();
+            const k = event.key.toLowerCase();
+            const c = event.code;
+            if (c === 'KeyW' || k === 'w' || c === 'ArrowUp' || k === 'arrowup') moveForward = true;
+            if (c === 'KeyA' || k === 'a' || c === 'ArrowLeft' || k === 'arrowleft') moveLeft = true;
+            if (c === 'KeyS' || k === 's' || c === 'ArrowDown' || k === 'arrowdown') moveBackward = true;
+            if (c === 'KeyD' || k === 'd' || c === 'ArrowRight' || k === 'arrowright') moveRight = true;
+            if (c === 'Space' || k === ' ') jumpPressed = true;
+            if (c.startsWith('Digit')) {
+                const n = c.replace('Digit', '');
+                const types = { '1': 'wood', '2': 'dirt', '3': 'leaves', '4': 'grass', '5': 'torch', '6': 'glass', '7': 'door', '8': 'pig', '9': 'fence' };
+                if(types[n]) selectSlot(n, types[n]);
+                if(n === '0' && beefCount > 0) selectSlot('0', 'beef');
+            }
+        }
+        function selectSlot(num, type) {
+            currentBlockType = type;
+            document.querySelectorAll('.slot').forEach(el => el.classList.remove('active'));
+            const targetSlot = document.getElementById(\`slot-\${num}\`);
+            if (targetSlot) targetSlot.classList.add('active');
+        }
+        function onKeyUp(event) {
+            const k = event.key.toLowerCase();
+            const c = event.code;
+            if (c === 'KeyW' || k === 'w' || c === 'ArrowUp' || k === 'arrowup') moveForward = false;
+            if (c === 'KeyA' || k === 'a' || c === 'ArrowLeft' || k === 'arrowleft') moveLeft = false;
+            if (c === 'KeyS' || k === 's' || c === 'ArrowDown' || k === 'arrowdown') moveBackward = false;
+            if (c === 'KeyD' || k === 'd' || c === 'ArrowRight' || k === 'arrowright') moveRight = false;
+            if (c === 'Space' || k === ' ') jumpPressed = false;
+        }
+        function onDocumentMouseDown(event) {
+            if (!controls.isLocked || isDead) return;
+            if (event.button === 2 && currentBlockType === 'beef') {
+                if (beefCount > 0 && playerHunger < 10) {
+                    beefCount--;
+                    playerHunger = Math.min(10, playerHunger + 1);
+                    updateHungerUI();
+                    updateBeefSlot();
+                }
+                return;
+            }
+            raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+            const intersects = raycaster.intersectObjects(objects, false);
+            if (intersects.length > 0) {
+                const intersect = intersects[0];
+                if (intersect.distance > 6) return;
+                if (event.button === 0) {
+                    if (intersect.object.userData.type === 'cow') {
+                        removeBlock(intersect.object);
+                        beefCount++;
+                        updateBeefSlot();
+                        selectSlot(0, 'beef');
+                        return;
+                    }
+                    if (intersect.object.userData.type === 'pig') {
+                        removeBlock(intersect.object);
+                        return;
+                    }
+                    removeBlock(intersect.object);
+                } else if (event.button === 2) {
+                    if (intersect.object.userData.type === 'zombie' || intersect.object.userData.type === 'cow' || intersect.object.userData.type === 'pig') return;
+                    if (intersect.object.userData.type === 'door') {
+                        const door = intersect.object;
+                        const toggleDoor = (target) => {
+                            target.userData.isOpen = !target.userData.isOpen;
+                            target.rotation.y = target.userData.isOpen ? Math.PI / 2 : 0;
+                        };
+                        const targetState = !door.userData.isOpen;
+                        const pos = door.name.split(',').map(Number);
+                        toggleDoor(door);
+                        const checkAndToggle = (dy) => {
+                            const other = blockMap.get(\`\${pos[0]},\${pos[1]+dy},\${pos[2]}\`);
+                            if (other && other.userData.type === 'door' && other.userData.isOpen !== targetState) toggleDoor(other);
+                        };
+                        checkAndToggle(1);
+                        checkAndToggle(-1);
+                        return;
+                    }
+                    const voxelPos = intersect.point.clone().add(intersect.face.normal.clone().multiplyScalar(0.5));
+                    const rx = Math.round(voxelPos.x); const ry = Math.round(voxelPos.y); const rz = Math.round(voxelPos.z);
+                    const playerPos = controls.getObject().position;
+                    const dist = Math.hypot(rx - playerPos.x, rz - playerPos.z);
+                    if (dist < 0.8 && ry >= playerPos.y - 1.5 && ry <= playerPos.y + 0.5) return;
+                    if (currentBlockType === 'pig') {
+                        const pig = new THREE.Mesh(animalGeo, pigMats);
+                        pig.position.set(rx, ry + 0.4, rz);
+                        pig.userData = { type: 'pig', velocity: new THREE.Vector3(0,0,0), speed: 1.5, moveDir: new THREE.Vector3(), timer: 0 };
+                        scene.add(pig); animals.push(pig); objects.push(pig);
+                    } else if (currentBlockType !== 'beef') {
+                        let placeMat = materials[currentBlockType];
+                        addBlock(rx, ry, rz, placeMat, currentBlockType);
+                    }
+                }
+            }
+        }
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        function checkPlayerCollision(x, y, z) {
+            const minX = x - 0.25; const maxX = x + 0.25;
+            const minY = y - 1.6;  const maxY = y - 0.2;
+            const minZ = z - 0.25; const maxZ = z + 0.25;
+            for (let bx = Math.round(minX); bx <= Math.round(maxX); bx++) {
+                for (let by = Math.round(minY); by <= Math.round(maxY); by++) {
+                    for (let bz = Math.round(minZ); bz <= Math.round(maxZ); bz++) {
+                        const block = blockMap.get(\`\${bx},\${by},\${bz}\`);
+                        if (block) {
+                            if (block.userData.type === 'door' && block.userData.isOpen) continue;
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        function checkEntityCollision(x, y, z, rx, ry, rz) {
+            const minX = x - rx; const maxX = x + rx;
+            const minY = y - ry; const maxY = y + ry;
+            const minZ = z - rz; const maxZ = z + rz;
+            for (let bx = Math.round(minX); bx <= Math.round(maxX); bx++) {
+                for (let by = Math.round(minY); by <= Math.round(maxY); by++) {
+                    for (let bz = Math.round(minZ); bz <= Math.round(maxZ); bz++) {
+                        const block = blockMap.get(\`\${bx},\${by},\${bz}\`);
+                        if (block) {
+                            if (block.userData.type === 'door' && block.userData.isOpen) continue;
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = performance.now();
+            const delta = Math.min((time - prevTime) / 1000, 0.1);
+            if (invulnerableTime > 0) invulnerableTime -= delta;
+            if (!isDead && controls.isLocked) {
+                hungerDropTimer += delta;
+                if (hungerDropTimer >= 15) {
+                    hungerDropTimer = 0;
+                    if (playerHunger > 0) { playerHunger--; updateHungerUI(); }
+                }
+                if (playerHunger === 0) {
+                    starvationTimer += delta;
+                    if (starvationTimer >= 5) { starvationTimer = 0; takeDamage(1); }
+                } else {
+                    starvationTimer = 0;
+                }
+                timeRemaining -= delta;
+                if (timeRemaining <= 0) {
+                    isDay = !isDay;
+                    if (isDay) {
+                        dayCount++;
+                        playerHealth = 10;
+                        updateHealthUI();
+                        spawnAnimals(4, 'cow');
+                    }
+                    updateDayCounter();
+                    timeRemaining = isDay ? 60 : 35;
+                    if (!isDay) spawnZombies(8);
+                    else despawnZombies();
+                }
+                let currentSeconds = Math.ceil(timeRemaining);
+                if (currentSeconds !== lastDisplayedSeconds) {
+                    lastDisplayedSeconds = currentSeconds;
+                    const mins = Math.floor(currentSeconds / 60).toString().padStart(2, '0');
+                    const secs = (currentSeconds % 60).toString().padStart(2, '0');
+                    document.getElementById('timer-display').innerText = \`\${isDay ? '☀️ 白天' : '🌙 夜晚'} \${mins}:\${secs}\`;
+                }
+                scene.background.lerp(isDay ? dayColor : nightColor, 0.01);
+                scene.fog.color.lerp(isDay ? dayColor : nightColor, 0.01);
+                hemisphereLight.intensity = THREE.MathUtils.lerp(hemisphereLight.intensity, isDay ? 0.75 : 0.05, 0.01);
+                dirLight.intensity = THREE.MathUtils.lerp(dirLight.intensity, isDay ? 0.6 : 0.02, 0.01);
+                const pos = controls.getObject().position;
+                velocity.x -= velocity.x * 10.0 * delta;
+                velocity.z -= velocity.z * 10.0 * delta;
+                velocity.y -= 9.8 * 3.0 * delta;
+                direction.z = Number(moveForward) - Number(moveBackward);
+                direction.x = Number(moveRight) - Number(moveLeft);
+                direction.normalize();
+                const speed = 40.0;
+                if (moveForward || moveBackward) velocity.z -= direction.z * speed * delta;
+                if (moveLeft || moveRight) velocity.x -= direction.x * speed * delta;
+                const camRight = new THREE.Vector3(); camRight.setFromMatrixColumn(camera.matrix, 0);
+                const camForward = new THREE.Vector3(); camForward.crossVectors(camera.up, camRight);
+                let moveX = -velocity.x * delta; let moveZ = -velocity.z * delta;
+                let nextX = pos.x + (camRight.x * moveX) + (camForward.x * moveZ);
+                let nextY = pos.y + velocity.y * delta;
+                let nextZ = pos.z + (camRight.z * moveX) + (camForward.z * moveZ);
+                canJump = false;
+                if (velocity.y < 0 && checkPlayerCollision(pos.x, nextY, pos.z)) {
+                    velocity.y = 0;
+                    let bMinY = Math.round(nextY - 1.6);
+                    pos.y = bMinY + 2.11;
+                    canJump = true;
+                } else if (velocity.y > 0 && checkPlayerCollision(pos.x, nextY, pos.z)) {
+                    velocity.y = 0;
+                } else { pos.y = nextY; }
+                if (jumpPressed && canJump) {
+                    velocity.y += 10.0;
+                    canJump = false;
+                }
+                if (!checkPlayerCollision(nextX, pos.y, pos.z)) pos.x = nextX; else velocity.x = 0;
+                if (!checkPlayerCollision(pos.x, pos.y, nextZ)) pos.z = nextZ; else velocity.z = 0;
+                if (pos.y < -20) takeDamage(10);
+            }
+            const playerPos = controls.getObject().position;
+            zombies.forEach(zombie => {
+                zombie.userData.velocity.y -= 9.8 * 2.0 * delta;
+                const dir = new THREE.Vector3();
+                dir.subVectors(playerPos, zombie.position);
+                dir.y = 0;
+                if (dir.length() > 0.5) {
+                    dir.normalize();
+                    zombie.lookAt(playerPos.x, zombie.position.y, playerPos.z);
+                    let nextX = zombie.position.x + dir.x * zombie.userData.speed * delta;
+                    let nextZ = zombie.position.z + dir.z * zombie.userData.speed * delta;
+                    let nextY = zombie.position.y + zombie.userData.velocity.y * delta;
+                    zombie.userData.grounded = false;
+                    if (zombie.userData.velocity.y < 0 && checkEntityCollision(zombie.position.x, nextY, zombie.position.z, 0.4, 0.9, 0.4)) {
+                        zombie.userData.velocity.y = 0;
+                        zombie.position.y = Math.round(nextY - 0.9) + 1.41;
+                        zombie.userData.grounded = true;
+                        let probeX = zombie.position.x + dir.x * 1.0; let probeZ = zombie.position.z + dir.z * 1.0;
+                        if (checkEntityCollision(probeX, zombie.position.y, probeZ, 0.4, 0.9, 0.4)) {
+                            if (!checkEntityCollision(probeX, zombie.position.y + 1.5, probeZ, 0.4, 0.9, 0.4)) {
+                                zombie.userData.velocity.y = 7.5;
+                            }
+                        }
+                    } else { zombie.position.y = nextY; }
+                    if (!checkEntityCollision(nextX, zombie.position.y, zombie.position.z, 0.4, 0.9, 0.4)) zombie.position.x = nextX;
+                    if (!checkEntityCollision(zombie.position.x, zombie.position.y, nextZ, 0.4, 0.9, 0.4)) zombie.position.z = nextZ;
+                }
+                if (invulnerableTime <= 0 && !isDead) {
+                    const distXZ = Math.hypot(zombie.position.x - playerPos.x, zombie.position.z - playerPos.z);
+                    const distY = Math.abs(zombie.position.y - (playerPos.y - 0.8));
+                    if (distXZ < 1.5 && distY < 2.0) {
+                        takeDamage(1);
+                        const pushDir = new THREE.Vector3().subVectors(playerPos, zombie.position).normalize();
+                        velocity.x += pushDir.x * 20; velocity.z += pushDir.z * 20; velocity.y += 6;
+                    }
+                }
+                if(zombie.position.y < -30) { zombie.position.set(0, 20, 0); zombie.userData.velocity.y = 0; }
+            });
+            animals.forEach(animal => {
+                animal.userData.velocity.y -= 9.8 * 2.0 * delta;
+                animal.userData.timer -= delta;
+                if (animal.userData.timer <= 0) {
+                    animal.userData.moveDir.set((Math.random() - 0.5), 0, (Math.random() - 0.5)).normalize();
+                    if (Math.random() < 0.4) animal.userData.moveDir.set(0, 0, 0);
+                    animal.userData.timer = 1.0 + Math.random() * 3.0;
+                    if (animal.userData.moveDir.length() > 0 && Math.random() < 0.2) animal.userData.velocity.y = 6.0;
+                }
+                if (animal.userData.moveDir.length() > 0.1) {
+                    animal.lookAt(animal.position.x + animal.userData.moveDir.x, animal.position.y, animal.position.z + animal.userData.moveDir.z);
+                }
+                let nextX = animal.position.x + animal.userData.moveDir.x * animal.userData.speed * delta;
+                let nextZ = animal.position.z + animal.userData.moveDir.z * animal.userData.speed * delta;
+                let nextY = animal.position.y + animal.userData.velocity.y * delta;
+                if (animal.userData.velocity.y < 0 && checkEntityCollision(animal.position.x, nextY, animal.position.z, 0.3, 0.35, 0.3)) {
+                    animal.userData.velocity.y = 0;
+                    animal.position.y = Math.round(nextY - 0.35) + 0.86;
+                    let probeX = animal.position.x + animal.userData.moveDir.x * 0.8; let probeZ = animal.position.z + animal.userData.moveDir.z * 0.8;
+                    if (checkEntityCollision(probeX, animal.position.y, probeZ, 0.3, 0.35, 0.3)) {
+                        if (!checkEntityCollision(probeX, animal.position.y + 1.0, probeZ, 0.3, 0.35, 0.3)) {
+                            animal.userData.velocity.y = 6.0;
+                        }
+                    }
+                } else { animal.position.y = nextY; }
+                if (!checkEntityCollision(nextX, animal.position.y, animal.position.z, 0.3, 0.35, 0.3)) animal.position.x = nextX;
+                if (!checkEntityCollision(animal.position.x, animal.position.y, nextZ, 0.3, 0.35, 0.3)) animal.position.z = nextZ;
+                if(animal.position.y < -30) { animal.position.set(0, 20, 0); animal.userData.velocity.y = 0; }
+            });
+            prevTime = time;
+            renderer.render(scene, camera);
+        }
+    <\/script>
+</body>
+</html>`;
+}
+
+function downloadCurrentGameHTML() {
+  if (!currentGame) return;
+  let htmlContent = '';
+  if (currentGame.engine === 'custom_mc') {
+    htmlContent = getCustomMcHtml();
+  } else {
+    htmlContent = `<!DOCTYPE html>
+<html lang="zh-TW">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${currentGame.title}</title></head>
+<body style="margin:0;background:#0f172a;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;">
+  <h2>${currentGame.icon} ${currentGame.title}</h2>
+  <p style="color:#94a3b8;">獨立匯出單檔版 (${currentGame.file})</p>
+  <canvas id="c" width="480" height="360" style="background:#020617;border:2px solid #334155;border-radius:12px;"></canvas>
+  <script>
+    const c = document.getElementById('c'), ctx = c.getContext('2d');
+    let x = 240, y = 180, vx = 3, vy = 2.5, score = 0;
+    c.addEventListener('click', () => { score += 10; vx = -vx * 1.05; });
+    function loop() {
+      ctx.fillStyle = '#020617'; ctx.fillRect(0,0,480,360);
+      x += vx; y += vy;
+      if (x < 16 || x > 464) vx = -vx;
+      if (y < 16 || y > 344) vy = -vy;
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('Score: ' + score + ' (點擊加速)', 16, 28);
+      requestAnimationFrame(loop);
+    }
+    loop();
+  <\/script>
+</body>
+</html>`;
+  }
+  const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = currentGame.file;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast(`📥 已下載獨立遊戲檔：${currentGame.file}`, 'success');
+}
+
+function mountGameEngine(game) {
+  const stage = document.getElementById('gameStage');
+  if (!stage) return;
+  stage.innerHTML = '';
+
+  if (game.engine === 'custom_mc') {
+    const iframe = document.createElement('iframe');
+    iframe.className = 'w-full h-[62vh] rounded-xl border border-slate-700 bg-sky-300';
+    iframe.srcdoc = getCustomMcHtml();
+    stage.appendChild(iframe);
+    const survivalTimer = setInterval(() => reportGameScore(lastTrackedGameScore + 25), 3000);
+    activeCleanup = () => clearInterval(survivalTimer);
+    return;
+  }
+
+  // Board / Card DOM Engines
+  if (game.engine === 'memory') {
+    const emojis = ['🍎', '🚀', '💎', '🎮', '🌟', '🔥', '🍀', '👑'];
+    const deck = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+    let flipped = [], matched = 0, score = 0;
+    const grid = document.createElement('div');
+    grid.className = 'grid grid-cols-4 gap-2.5 p-3 bg-slate-900 rounded-2xl border border-slate-700';
+    deck.forEach((em, idx) => {
+      const card = document.createElement('button');
+      card.className = 'w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-2xl sm:text-3xl font-bold flex items-center justify-center shadow transition';
+      card.textContent = '❓';
+      card.onclick = () => {
+        if (flipped.length >= 2 || card.dataset.done === '1' || flipped.includes(card)) return;
+        card.textContent = em;
+        card.classList.replace('bg-indigo-600', 'bg-slate-800');
+        flipped.push(card);
+        SFX.click();
+        if (flipped.length === 2) {
+          const [c1, c2] = flipped;
+          if (c1.textContent === c2.textContent) {
+            c1.dataset.done = c2.dataset.done = '1';
+            c1.classList.add('border-2', 'border-emerald-400');
+            c2.classList.add('border-2', 'border-emerald-400');
+            flipped = [];
+            matched += 2;
+            score += 150;
+            SFX.score();
+            reportGameScore(score, matched === deck.length ? '🎉 全部配對成功！' : '配對成功 +150');
+          } else {
+            setTimeout(() => {
+              c1.textContent = c2.textContent = '❓';
+              c1.classList.replace('bg-slate-800', 'bg-indigo-600');
+              c2.classList.replace('bg-slate-800', 'bg-indigo-600');
+              flipped = [];
+            }, 550);
+          }
+        }
+      };
+      grid.appendChild(card);
+    });
+    stage.appendChild(grid);
+    return;
+  }
+
+  if (game.engine === 'whack') {
+    let score = 0, activeIdx = -1;
+    const grid = document.createElement('div');
+    grid.className = 'grid grid-cols-3 gap-3 p-4 bg-slate-900 rounded-2xl border border-slate-700';
+    const holes = [];
+    for (let i = 0; i < 9; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-slate-800 border border-slate-700 text-4xl flex items-center justify-center shadow-inner transition active:scale-95';
+      btn.textContent = '🕳️';
+      btn.onclick = () => {
+        if (i === activeIdx) {
+          score += 100;
+          activeIdx = -1;
+          btn.textContent = '💥';
+          SFX.score();
+          reportGameScore(score, '命中目標 +100！');
+        }
+      };
+      holes.push(btn);
+      grid.appendChild(btn);
+    }
+    stage.appendChild(grid);
+    const iv = setInterval(() => {
+      holes.forEach(h => h.textContent = '🕳️');
+      activeIdx = Math.floor(Math.random() * 9);
+      holes[activeIdx].textContent = game.id === 'hol_easter' ? '🥚' : '🐹';
+    }, 750);
+    activeCleanup = () => clearInterval(iv);
+    return;
+  }
+
+  if (game.engine === 'gomoku' || game.engine === 'tictactoe') {
+    const size = game.engine === 'gomoku' ? 11 : 3;
+    const board = Array.from({ length: size }, () => Array(size).fill(0));
+    let over = false, score = 0;
+    const wrap = document.createElement('div');
+    wrap.className = 'grid gap-1 p-2.5 bg-amber-900/40 rounded-2xl border border-amber-500/40';
+    wrap.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
+
+    const checkWin = (r, c, p) => {
+      const need = size === 3 ? 3 : 5;
+      const dirs = [[1,0],[0,1],[1,1],[1,-1]];
+      for (const [dr, dc] of dirs) {
+        let cnt = 1;
+        for (let s = 1; s < need; s++) if (board[r + dr*s]?.[c + dc*s] === p) cnt++; else break;
+        for (let s = 1; s < need; s++) if (board[r - dr*s]?.[c - dc*s] === p) cnt++; else break;
+        if (cnt >= need) return true;
+      }
+      return false;
+    };
+
+    const cells = [];
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const cell = document.createElement('button');
+        cell.className = size === 3
+          ? 'w-20 h-20 rounded-xl bg-slate-900 hover:bg-slate-800 text-3xl font-bold flex items-center justify-center border border-slate-700'
+          : 'w-7 h-7 sm:w-8 sm:h-8 rounded bg-amber-200/90 hover:bg-amber-100 text-base flex items-center justify-center text-slate-900 font-bold';
+        cell.onclick = () => {
+          if (over || board[r][c] !== 0) return;
+          board[r][c] = 1;
+          cell.textContent = size === 3 ? '⭕' : '⚫';
+          SFX.click();
+          if (checkWin(r, c, 1)) {
+            over = true;
+            score += 500;
+            SFX.win();
+            reportGameScore(score, '🎉 恭喜獲勝 +500！');
+            return;
+          }
+          // AI move
+          const empties = [];
+          for (let rr = 0; rr < size; rr++) for (let cc = 0; cc < size; cc++) if (board[rr][cc] === 0) empties.push([rr, cc]);
+          if (empties.length > 0) {
+            const [ar, ac] = empties[Math.floor(Math.random() * empties.length)];
+            board[ar][ac] = 2;
+            cells[ar * size + ac].textContent = size === 3 ? '❌' : '⚪';
+            if (checkWin(ar, ac, 2)) {
+              over = true;
+              SFX.lose();
+              reportGameScore(score, 'AI 獲勝，點擊重玩再戰！');
+            }
+          }
+        };
+        cells.push(cell);
+        wrap.appendChild(cell);
+      }
+    }
+    stage.appendChild(wrap);
+    return;
+  }
+
+  if (game.engine === 'puzzle15') {
+    let tiles = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0].sort(() => Math.random() - 0.5);
+    let moves = 0;
+    const grid = document.createElement('div');
+    grid.className = 'grid grid-cols-4 gap-2 p-3 bg-slate-900 rounded-2xl border border-slate-700';
+    const render = () => {
+      grid.innerHTML = '';
+      tiles.forEach((v, idx) => {
+        const btn = document.createElement('button');
+        btn.className = v === 0
+          ? 'w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-950/60'
+          : 'w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xl font-extrabold text-white shadow';
+        btn.textContent = v === 0 ? '' : String(v);
+        btn.onclick = () => {
+          const z = tiles.indexOf(0);
+          const zr = Math.floor(z / 4), zc = z % 4, r = Math.floor(idx / 4), c = idx % 4;
+          if (Math.abs(zr - r) + Math.abs(zc - c) === 1) {
+            [tiles[z], tiles[idx]] = [tiles[idx], tiles[z]];
+            moves++;
+            SFX.click();
+            reportGameScore(moves * 15);
+            render();
+          }
+        };
+        grid.appendChild(btn);
+      });
+    };
+    render();
+    stage.appendChild(grid);
+    return;
+  }
+
+  if (game.engine === 'reaction') {
+    let state = 'wait', startT = 0, score = 0;
+    const box = document.createElement('button');
+    box.className = 'w-72 h-52 sm:w-96 sm:h-60 rounded-2xl bg-rose-600 text-white font-extrabold text-lg p-6 shadow-xl transition';
+    box.textContent = '等待畫面變綠色時立即點擊！';
+    const timer = setTimeout(() => {
+      state = 'go';
+      startT = performance.now();
+      box.className = 'w-72 h-52 sm:w-96 sm:h-60 rounded-2xl bg-emerald-500 text-slate-950 font-extrabold text-xl p-6 shadow-xl transition';
+      box.textContent = '⚡ 現在點擊！';
+    }, 1500 + Math.random() * 2000);
+    box.onclick = () => {
+      if (state === 'go') {
+        const ms = Math.max(50, Math.round(performance.now() - startT));
+        score = Math.max(100, 1000 - ms);
+        state = 'done';
+        box.textContent = `反應時間：${ms} ms！得分 +${score}`;
+        SFX.win();
+        reportGameScore(score, `反應時間 ${ms}ms`);
+      }
+    };
+    stage.appendChild(box);
+    activeCleanup = () => clearTimeout(timer);
+    return;
+  }
+
+  // Real-Time 60FPS Canvas Engines (Snake, Tetris, Breakout, Pong, Invaders, Dino, Flappy, Pacman, Catcher)
+  const canvas = document.createElement('canvas');
+  canvas.width = 520;
+  canvas.height = 380;
+  canvas.className = 'game-canvas bg-slate-950 border border-slate-700 shadow-2xl';
+  stage.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+
+  let rafId = null;
+  let running = true;
+  let score = 0;
+
+  const keyState = {};
+  const onKD = (e) => { keyState[e.code] = true; };
+  const onKU = (e) => { keyState[e.code] = false; };
+  window.addEventListener('keydown', onKD);
+  window.addEventListener('keyup', onKU);
+
+  if (game.engine === 'snake') {
+    const cell = 20, cols = 26, rows = 19;
+    let snake = [{ x: 12, y: 9 }, { x: 11, y: 9 }, { x: 10, y: 9 }];
+    let dir = { x: 1, y: 0 };
+    let food = { x: 18, y: 9 };
+    const onSnakeKey = (e) => {
+      if ((e.code === 'ArrowUp' || e.code === 'KeyW') && dir.y === 0) dir = { x: 0, y: -1 };
+      if ((e.code === 'ArrowDown' || e.code === 'KeyS') && dir.y === 0) dir = { x: 0, y: 1 };
+      if ((e.code === 'ArrowLeft' || e.code === 'KeyA') && dir.x === 0) dir = { x: -1, y: 0 };
+      if ((e.code === 'ArrowRight' || e.code === 'KeyD') && dir.x === 0) dir = { x: 1, y: 0 };
+    };
+    window.addEventListener('keydown', onSnakeKey);
+    const iv = setInterval(() => {
+      if (!running) return;
+      const head = { x: (snake[0].x + dir.x + cols) % cols, y: (snake[0].y + dir.y + rows) % rows };
+      if (snake.some(s => s.x === head.x && s.y === head.y)) {
+        running = false;
+        SFX.lose();
+        reportGameScore(score, '撞到自己了！點擊重玩');
+        return;
+      }
+      snake.unshift(head);
+      if (head.x === food.x && head.y === food.y) {
+        score += 100;
+        SFX.score();
+        reportGameScore(score);
+        food = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
+      } else {
+        snake.pop();
+      }
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#f43f5e';
+      ctx.beginPath();
+      ctx.arc(food.x * cell + 10, food.y * cell + 10, 8, 0, Math.PI * 2);
+      ctx.fill();
+      snake.forEach((s, idx) => {
+        ctx.fillStyle = idx === 0 ? '#34d399' : '#10b981';
+        ctx.fillRect(s.x * cell + 1, s.y * cell + 1, cell - 2, cell - 2);
+      });
+    }, 105);
+    activeCleanup = () => { running = false; clearInterval(iv); window.removeEventListener('keydown', onSnakeKey); window.removeEventListener('keydown', onKD); window.removeEventListener('keyup', onKU); };
+    return;
+  }
+
+  if (game.engine === 'tetris') {
+    const cols = 10, rows = 19, sz = 20;
+    const offsetX = 160;
+    const grid = Array.from({ length: rows }, () => Array(cols).fill(0));
+    const shapes = [
+      [[1,1,1,1]],
+      [[1,1],[1,1]],
+      [[0,1,0],[1,1,1]],
+      [[1,0,0],[1,1,1]],
+      [[0,0,1],[1,1,1]]
+    ];
+    let cur = { m: shapes[0], x: 3, y: 0, col: '#38bdf8' };
+    const spawn = () => {
+      const colsPalette = ['#38bdf8', '#fbbf24', '#a855f7', '#34d399', '#f43f5e'];
+      const idx = Math.floor(Math.random() * shapes.length);
+      cur = { m: shapes[idx], x: 3, y: 0, col: colsPalette[idx] };
+    };
+    const collide = (m, ox, oy) => {
+      for (let r = 0; r < m.length; r++) {
+        for (let c = 0; c < m[r].length; c++) {
+          if (!m[r][c]) continue;
+          const nx = ox + c, ny = oy + r;
+          if (nx < 0 || nx >= cols || ny >= rows || (ny >= 0 && grid[ny][nx])) return true;
+        }
+      }
+      return false;
+    };
+    const onTetKey = (e) => {
+      if (!running) return;
+      if ((e.code === 'ArrowLeft' || e.code === 'KeyA') && !collide(cur.m, cur.x - 1, cur.y)) cur.x--;
+      if ((e.code === 'ArrowRight' || e.code === 'KeyD') && !collide(cur.m, cur.x + 1, cur.y)) cur.x++;
+      if (e.code === 'ArrowDown' || e.code === 'KeyS') { if (!collide(cur.m, cur.x, cur.y + 1)) cur.y++; }
+      if (e.code === 'ArrowUp' || e.code === 'Space') {
+        const rot = cur.m[0].map((_, idx) => cur.m.map(row => row[idx]).reverse());
+        if (!collide(rot, cur.x, cur.y)) cur.m = rot;
+      }
+    };
+    window.addEventListener('keydown', onTetKey);
+    const iv = setInterval(() => {
+      if (!running) return;
+      if (!collide(cur.m, cur.x, cur.y + 1)) {
+        cur.y++;
+      } else {
+        cur.m.forEach((row, r) => row.forEach((v, c) => { if (v && cur.y + r >= 0) grid[cur.y + r][cur.x + c] = cur.col; }));
+        for (let r = rows - 1; r >= 0; r--) {
+          if (grid[r].every(cell => cell !== 0)) {
+            grid.splice(r, 1);
+            grid.unshift(Array(cols).fill(0));
+            score += 200;
+            SFX.score();
+            reportGameScore(score);
+            r++;
+          }
+        }
+        spawn();
+        if (collide(cur.m, cur.x, cur.y)) {
+          running = false;
+          SFX.lose();
+          reportGameScore(score, '方塊堆滿！點擊重玩');
+        }
+      }
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#334155';
+      ctx.strokeRect(offsetX, 0, cols * sz, rows * sz);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        if (grid[r][c]) {
+          ctx.fillStyle = grid[r][c];
+          ctx.fillRect(offsetX + c * sz + 1, r * sz + 1, sz - 2, sz - 2);
+        }
+      }
+      ctx.fillStyle = cur.col;
+      cur.m.forEach((row, r) => row.forEach((v, c) => {
+        if (v) ctx.fillRect(offsetX + (cur.x + c) * sz + 1, (cur.y + r) * sz + 1, sz - 2, sz - 2);
+      }));
+    }, 320);
+    activeCleanup = () => { running = false; clearInterval(iv); window.removeEventListener('keydown', onTetKey); window.removeEventListener('keydown', onKD); window.removeEventListener('keyup', onKU); };
+    return;
+  }
+
+  // Unified smooth 60FPS loop for Breakout, Pong, Invaders, Dino, Flappy, Pacman, Catcher
+  let px = 220, py = 320, bx = 260, by = 220, vx = 3.2, vy = -3.4, vyJump = 0;
+  const bullets = [], enemies = [], bricks = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) bricks.push({ x: 25 + c * 60, y: 30 + r * 24, alive: true });
+  for (let i = 0; i < 8; i++) enemies.push({ x: 45 + i * 56, y: 45, alive: true });
+
+  const onCanvasClick = () => {
+    if (game.engine === 'dino' && py >= 310) vyJump = -11;
+    if (game.engine === 'flappy') vyJump = -6.5;
+    if (game.engine === 'invaders') bullets.push({ x: px + 20, y: 340 });
+  };
+  canvas.addEventListener('click', onCanvasClick);
+
+  function frame() {
+    if (!running) return;
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    if (keyState['ArrowLeft'] || keyState['KeyA']) px = Math.max(10, px - 6);
+    if (keyState['ArrowRight'] || keyState['KeyD']) px = Math.min(canvas.width - 90, px + 6);
+
+    if (game.engine === 'breakout' || game.engine === 'pong') {
+      bx += vx; by += vy;
+      if (bx < 8 || bx > canvas.width - 8) vx = -vx;
+      if (by < 8) vy = -vy;
+      if (by > 335 && by < 352 && bx > px && bx < px + 90) { vy = -Math.abs(vy); SFX.click(); }
+      if (by > canvas.height) { bx = 260; by = 200; vy = -3.2; }
+      bricks.forEach(b => {
+        if (b.alive && bx > b.x && bx < b.x + 52 && by > b.y && by < b.y + 18) {
+          b.alive = false; vy = -vy; score += 50; SFX.score(); reportGameScore(score);
+        }
+        if (b.alive) { ctx.fillStyle = '#6366f1'; ctx.fillRect(b.x, b.y, 52, 16); }
+      });
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(px, 342, 90, 12);
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(bx, by, 8, 0, Math.PI * 2); ctx.fill();
+    } else if (game.engine === 'invaders') {
+      if (keyState['Space'] && Math.random() < 0.2) bullets.push({ x: px + 20, y: 335 });
+      bullets.forEach(b => { b.y -= 7; ctx.fillStyle = '#34d399'; ctx.fillRect(b.x - 2, b.y, 4, 12); });
+      enemies.forEach(en => {
+        if (!en.alive) return;
+        en.x += Math.sin(performance.now() * 0.002) * 1.2;
+        bullets.forEach(b => {
+          if (b.y > 0 && Math.abs(b.x - en.x) < 22 && Math.abs(b.y - en.y) < 18) {
+            en.alive = false; b.y = -50; score += 120; SFX.score(); reportGameScore(score);
+          }
+        });
+        ctx.fillStyle = '#f43f5e'; ctx.fillRect(en.x - 16, en.y - 12, 32, 22);
+      });
+      if (enemies.every(e => !e.alive)) enemies.forEach(e => e.alive = true);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(px, 340, 42, 18);
+    } else if (game.engine === 'dino' || game.engine === 'flappy') {
+      if (keyState['Space'] || keyState['ArrowUp']) {
+        if (game.engine === 'dino' && py >= 310) vyJump = -11;
+        if (game.engine === 'flappy') vyJump = -5.5;
+      }
+      vyJump += 0.48;
+      py += vyJump;
+      if (game.engine === 'dino' && py > 310) { py = 310; vyJump = 0; }
+      if (game.engine === 'flappy') py = Math.max(20, Math.min(340, py));
+      bx -= 4.5;
+      if (bx < -20) { bx = 540; score += 40; SFX.score(); reportGameScore(score); }
+      ctx.fillStyle = '#34d399'; ctx.fillRect(70, py, 28, 32);
+      ctx.fillStyle = '#f43f5e'; ctx.fillRect(bx, game.engine === 'dino' ? 314 : 180, 22, 28);
+    } else {
+      // Pacman & Catcher smooth arcade
+      if (keyState['ArrowUp'] || keyState['KeyW']) py = Math.max(15, py - 5);
+      if (keyState['ArrowDown'] || keyState['KeyS']) py = Math.min(345, py + 5);
+      by += 3.2;
+      if (by > 380) { by = 10; bx = 30 + Math.random() * 440; }
+      if (Math.hypot(px + 20 - bx, py + 15 - by) < 34) {
+        score += 80; by = 10; bx = 30 + Math.random() * 440; SFX.score(); reportGameScore(score);
+      }
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(px + 20, py + 15, 18, 0.2, Math.PI * 1.8); ctx.lineTo(px + 20, py + 15); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2); ctx.fill();
+    }
+
+    rafId = requestAnimationFrame(frame);
+  }
+  rafId = requestAnimationFrame(frame);
+
+  activeCleanup = () => {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    canvas.removeEventListener('click', onCanvasClick);
+    window.removeEventListener('keydown', onKD);
+    window.removeEventListener('keyup', onKU);
+  };
+}
+
+// ============================================================================
+// 5. INITIALIZATION
+// ============================================================================
+window.addEventListener('DOMContentLoaded', () => {
+  loadLocalAllState();
+  leaderboardList = (window.loadLocalLeaderboard ? window.loadLocalLeaderboard() : []) || [];
+
+  const hSel = document.getElementById('holidayOverrideSelect');
+  if (hSel) hSel.value = holidayOverride;
+  setMasterVolume(masterVolumePercent);
+
+  updateDateAndHolidayState(true);
+  renderColorPalettes();
+  applyBackgroundTheme(selectedBgIndex, false);
+  applyLanguageUI();
+  updateWalletUI();
+  updateBgmUI();
+  renderSidebar();
+  renderFolder();
+  if (bgmEnabled) startBgmLoop();
+
+  idbRead('leaderboard', (idbBoard) => {
+    if (Array.isArray(idbBoard) && idbBoard.length > 0) {
+      leaderboardList = mergeLeaderboardLists(leaderboardList, idbBoard);
+      saveLocalBoardRaw(leaderboardList);
+      renderLeaderboard();
+    }
+  });
+});
+</script>
+</body>
+</html>
